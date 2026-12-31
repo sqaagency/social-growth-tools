@@ -161,6 +161,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 .btn-wa{background:#128c4a;color:#fff}.btn-wa:hover{background:#0e733c}
 .svc-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .svc-steps span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-weight:700;font-size:14px}
+.paybox{margin-top:18px;border:1.5px solid #128c4a;border-radius:16px;padding:18px;background:color-mix(in srgb,#128c4a 7%,var(--panel))}
+.paybox h3{margin:0 0 4px;font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:20px}
+.paybox .pay-sub{color:var(--muted);margin:0 0 14px;line-height:1.55}
+.pay-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.pay-row .k{flex:0 0 150px;font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pay-row .v{font-weight:800;overflow-wrap:anywhere}
+.pay-row .iban{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;letter-spacing:.02em}
+.pay-row .btn{margin-left:auto;padding:9px 16px;min-height:40px;font-size:14px}
+.pay-note{margin:12px 0 0;line-height:1.6}
+@media(max-width:560px){.pay-row .k{flex-basis:100%}.pay-row .btn{margin-left:0;width:100%}}
 footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10px;font-size:14px}
 #toast{opacity:0;visibility:hidden;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#111;color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;z-index:50;transition:transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -424,6 +434,13 @@ footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10
         <span>1. Tap Order on WhatsApp</span>
         <span>2. Tell us about your page or business</span>
         <span>3. We confirm the details, then start your work</span>
+      </div>
+      <div class="paybox">
+        <h3>Payment</h3>
+        <p class="pay-sub">Pay via EasyPaisa:</p>
+        <div class="pay-row"><span class="k">Account Title</span><span class="v">AQIB ASIF</span></div>
+        <div class="pay-row"><span class="k">Account No / IBAN</span><span class="v iban" id="payIban">PK87TMFB0000000060538896</span><button type="button" class="btn btn-wa" id="payCopy">Copy IBAN</button></div>
+        <p class="pay-note">After payment, send the screenshot on WhatsApp to confirm your order.</p>
       </div>
     </div>
   </section>
@@ -1102,6 +1119,8 @@ function renderBank(){
   });
 }
 $("bankNiche").addEventListener("change",renderBank);
+
+$("payCopy").addEventListener("click",function(){copyText($("payIban").textContent.trim(),"IBAN copied")});
 
 setPlatform("tiktok",false);
 </script>
