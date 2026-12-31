@@ -170,12 +170,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 .pay-row .iban{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;letter-spacing:.02em}
 .pay-row .btn{margin-left:auto;padding:9px 16px;min-height:40px;font-size:14px}
 .pay-note{margin:12px 0 0;line-height:1.6}
-.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .pay-option{border:1px solid var(--line);border-radius:14px;padding:6px 16px 16px;background:var(--panel)}
 .pay-option h4{margin:14px 0 2px;font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:17px}
 .pay-option .pay-row .k{flex-basis:100%}
 .pay-option .pay-row .btn{margin-left:0;width:100%;margin-top:6px}
 .btn-jazz{background:#c8102e;color:#fff}.btn-jazz:hover{background:#a50d26}
+.btn-naya{background:#4a2bb5;color:#fff}.btn-naya:hover{background:#3d2296}
 @media(max-width:700px){.pay-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.pay-row .k{flex-basis:100%}.pay-row .btn{margin-left:0;width:100%}}
 footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10px;font-size:14px}
@@ -444,7 +445,7 @@ footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10
       </div>
       <div class="paybox">
         <h3>Payment</h3>
-        <p class="pay-sub">Pay via EasyPaisa or JazzCash:</p>
+        <p class="pay-sub">Pay via EasyPaisa, JazzCash or Nayapay:</p>
         <div class="pay-grid">
           <div class="pay-option">
             <h4>Pay via EasyPaisa</h4>
@@ -455,6 +456,11 @@ footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10
             <h4>Pay via JazzCash</h4>
             <div class="pay-row"><span class="k">Account Title</span><span class="v">AQIB ASIF</span></div>
             <div class="pay-row"><span class="k">Account No / IBAN</span><span class="v iban" id="payIbanJazz">PK27JCMA2110923107262176</span><button type="button" class="btn btn-jazz" id="payCopyJazz">Copy IBAN</button></div>
+          </div>
+          <div class="pay-option">
+            <h4>Pay via Nayapay</h4>
+            <div class="pay-row"><span class="k">Account Title</span><span class="v">AQIB ASIF</span></div>
+            <div class="pay-row"><span class="k">Account No / IBAN</span><span class="v iban" id="payIbanNaya">PK39NAYA1234503107262176</span><button type="button" class="btn btn-naya" id="payCopyNaya">Copy IBAN</button></div>
           </div>
         </div>
         <p class="pay-note">After payment, send the screenshot on WhatsApp to confirm your order.</p>
@@ -1139,6 +1145,7 @@ $("bankNiche").addEventListener("change",renderBank);
 
 $("payCopy").addEventListener("click",function(){copyText($("payIban").textContent.trim(),"EasyPaisa IBAN copied")});
 $("payCopyJazz").addEventListener("click",function(){copyText($("payIbanJazz").textContent.trim(),"JazzCash IBAN copied")});
+$("payCopyNaya").addEventListener("click",function(){copyText($("payIbanNaya").textContent.trim(),"Nayapay IBAN copied")});
 
 setPlatform("tiktok",false);
 </script>
