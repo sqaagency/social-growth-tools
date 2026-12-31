@@ -150,6 +150,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 .day p{color:var(--muted);line-height:1.55;margin:8px 0}
 .day .meta{font-weight:800;font-size:13px;color:var(--cyan)}
 
+/* Services */
+.svc{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel);display:flex;flex-direction:column;gap:9px}
+.svc.hot{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.svc h3{margin:0;font-size:18px;line-height:1.3}
+.svc p{margin:0;color:var(--muted);line-height:1.55;flex:1}
+.svc .price{font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:26px;font-weight:900}
+.svc .price span{font-size:13px;color:var(--muted);font-family:"Plus Jakarta Sans",sans-serif;font-weight:700}
+.svc .btn{width:100%}
+.btn-wa{background:#128c4a;color:#fff}.btn-wa:hover{background:#0e733c}
+.svc-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.svc-steps span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-weight:700;font-size:14px}
 footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10px;font-size:14px}
 #toast{opacity:0;visibility:hidden;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#111;color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;z-index:50;transition:transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -195,6 +206,7 @@ footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10
     <div class="hero-actions">
       <a class="btn btn-pink" href="#caption" id="heroCapBtn">Generate captions</a>
       <a class="btn btn-ghost" href="#ideas" id="heroIdeaBtn">Get a video idea</a>
+      <a class="btn btn-ghost" href="#services">Order real services</a>
     </div>
     <div class="hero-stats">
       <div class="hstat"><b>4</b><span>platforms</span></div>
@@ -213,6 +225,7 @@ footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10
       <a href="#profile">Profile Checker</a>
       <a href="#plan">7-Day Plan</a>
       <a href="#engagement">Engagement</a>
+      <a href="#services">Services</a>
     </div>
   </nav>
 
@@ -353,6 +366,65 @@ footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10
       <p class="sub" id="bankSub" style="margin-bottom:12px"></p>
       <div class="field" style="max-width:340px"><label for="bankNiche">Niche</label><select id="bankNiche"></select></div>
       <div class="output" id="bankOut"></div>
+    </div>
+  </section>
+
+  <!-- 7 SERVICES -->
+  <section id="services">
+    <div class="card">
+      <div class="sec-head"><div class="num">7</div><div>
+        <h2>Real Services by SQA Agency</h2>
+        <p class="sub">Want it done for you? Order real design, editing and management work for your page or business. No fake followers, views or likes — only real work that helps your account grow the right way.</p>
+      </div></div>
+      <div class="grid g3">
+        <div class="svc">
+          <span class="tag">Design</span>
+          <h3>Logo Design</h3>
+          <p>A clean, professional logo for your page, shop or brand — made to look good as a profile photo and on your posts.</p>
+          <div class="price">Rs 1,500</div>
+          <a class="btn btn-wa" href="https://wa.me/923048107172?text=Hello%20SQA%20Agency%2C%20I%20want%20to%20order%20the%20Logo%20Design%20package%20%28Rs%201%2C500%29.%20Please%20share%20the%20details." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Order on WhatsApp</a>
+        </div>
+        <div class="svc">
+          <span class="tag">Design</span>
+          <h3>5 Social Media Posts</h3>
+          <p>Five ready-to-post designs for your TikTok, Instagram or Facebook page — offers, products or announcements, in your brand style.</p>
+          <div class="price">Rs 1,500</div>
+          <a class="btn btn-wa" href="https://wa.me/923048107172?text=Hello%20SQA%20Agency%2C%20I%20want%20to%20order%20the%205%20Social%20Media%20Posts%20package%20%28Rs%201%2C500%29.%20Please%20share%20the%20details." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Order on WhatsApp</a>
+        </div>
+        <div class="svc hot">
+          <span class="tag">Best start for a new page</span>
+          <h3>Starter Pack</h3>
+          <p>Logo Design + 5 Social Media Posts together. Everything a new page or small business needs to look professional from day one.</p>
+          <div class="price">Rs 3,000</div>
+          <a class="btn btn-wa" href="https://wa.me/923048107172?text=Hello%20SQA%20Agency%2C%20I%20want%20to%20order%20the%20Starter%20Pack%20-%20Logo%20%2B%205%20Posts%20%28Rs%203%2C000%29.%20Please%20share%20the%20details." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Order on WhatsApp</a>
+        </div>
+        <div class="svc">
+          <span class="tag">Video editing</span>
+          <h3>1 Short / Reel Edit</h3>
+          <p>Send your video clips and get back one edited Short or Reel — cuts, captions and a strong opening hook included.</p>
+          <div class="price">Rs 1,000</div>
+          <a class="btn btn-wa" href="https://wa.me/923048107172?text=Hello%20SQA%20Agency%2C%20I%20want%20to%20order%201%20Short/Reel%20Edit%20%28Rs%201%2C000%29.%20Please%20share%20the%20details." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Order on WhatsApp</a>
+        </div>
+        <div class="svc">
+          <span class="tag">Monthly service</span>
+          <h3>Page Management</h3>
+          <p>We handle your page for you — posts, captions and keeping it active and professional, so you can focus on your business.</p>
+          <div class="price">Ask <span>on WhatsApp</span></div>
+          <a class="btn btn-wa" href="https://wa.me/923048107172?text=Hello%20SQA%20Agency%2C%20I%20want%20to%20ask%20about%20Page%20Management.%20Please%20share%20the%20details%20and%20price." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Ask on WhatsApp</a>
+        </div>
+        <div class="svc">
+          <span class="tag">Monthly service</span>
+          <h3>Ads Management</h3>
+          <p>We set up and manage your ads to reach real customers. The ad budget is paid by you separately, and results depend on your offer — no fake promises, no results guarantee.</p>
+          <div class="price">Ask <span>on WhatsApp</span></div>
+          <a class="btn btn-wa" href="https://wa.me/923048107172?text=Hello%20SQA%20Agency%2C%20I%20want%20to%20ask%20about%20Ads%20Management.%20Please%20share%20the%20details%20and%20price." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Ask on WhatsApp</a>
+        </div>
+      </div>
+      <div class="svc-steps">
+        <span>1. Tap Order on WhatsApp</span>
+        <span>2. Tell us about your page or business</span>
+        <span>3. We confirm the details, then start your work</span>
+      </div>
     </div>
   </section>
 
