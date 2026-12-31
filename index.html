@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Social Media Growth Tools — TikTok, Instagram, Facebook &amp; X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --panel2:#eef0f3; --ink:#111116; --muted:#5d606b;
+  --line:#e2e4ea; --pink:#fe2c55; --pink-dark:#d81f45; --cyan:#008f96; --cyan-bright:#25f4ee;
+  --hero-a:#25f4ee; --hero-b:#fe2c55;
+  --black:#0b0b10; --good:#087f5b; --warn:#b54708; --bad:#c92a2a; --radius:18px;
+  --shadow:0 10px 30px rgba(16,16,24,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b0b10;--panel:#15151d;--panel2:#1d1d27;--ink:#f5f5f7;--muted:#a7aab6;--line:#2a2a36;--cyan:#2dd4da;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+/* Per-platform accent colours */
+body[data-platform="instagram"]{--pink:#d62976;--pink-dark:#b01e63;--cyan:#962fbf;--cyan-bright:#fa7e1e;--hero-a:#fa7e1e;--hero-b:#d62976}
+body[data-platform="facebook"]{--pink:#1877f2;--pink-dark:#1464cc;--cyan:#1877f2;--cyan-bright:#7ab8ff;--hero-a:#7ab8ff;--hero-b:#1877f2}
+body[data-platform="x"]{--pink:#111116;--pink-dark:#000000;--cyan:#536471;--cyan-bright:#cfd9de;--hero-a:#ffffff;--hero-b:#8b98a5}
+@media (prefers-color-scheme:dark){
+  body[data-platform="instagram"]{--cyan:#c77dff}
+  body[data-platform="facebook"]{--cyan:#7ab8ff}
+  body[data-platform="x"]{--pink:#f5f5f7;--pink-dark:#ffffff;--cyan:#8b98a5}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cyan-bright);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+
+/* Hero */
+.hero{background:var(--black);color:#fff;border-radius:0 0 28px 28px;padding:34px 0 30px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--hero-a);opacity:.16;right:-120px;top:-150px}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--hero-b);opacity:.20;left:-130px;bottom:-180px}
+.hero .wrap{padding-bottom:0;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #34343f;background:#17171f;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--hero-a);display:inline-block}
+h1{font-family:Archivo,sans-serif;font-size:clamp(36px,7vw,64px);line-height:.98;letter-spacing:-.02em;margin:18px 0 14px;max-width:760px}
+h1 .p{color:var(--hero-b)} h1 .c{color:var(--hero-a)}
+.lead{color:#c9cbd4;font-size:17px;line-height:1.6;max-width:680px;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:44px}
+.btn-pink{background:var(--pink);color:#fff}.btn-pink:hover{background:var(--pink-dark)}
+body[data-platform="x"] .btn-pink{color:var(--bg)}
+.btn-ghost{background:#fff;color:#111}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-soft{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;max-width:720px}
+.hstat{border:1px solid #2c2c37;background:#14141c;border-radius:14px;padding:13px}
+.hstat b{font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:22px;display:block}.hstat span{color:#a9abb7;font-size:13px}
+
+/* Platform switcher */
+.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.plat{display:flex;align-items:center;gap:12px;text-align:left;background:#14141c;border:1.5px solid #2c2c37;color:#fff;border-radius:16px;padding:14px;min-height:64px}
+.plat:hover{border-color:#4a4a58}
+.plat.on{border-color:#fff;background:#1d1d27;box-shadow:inset 0 0 0 1px #fff}
+.plat .ic{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-weight:900;font-size:21px;color:#fff}
+.plat[data-p="tiktok"] .ic{background:#000;border:1px solid #34343f;text-shadow:2px 0 #fe2c55,-2px 0 #25f4ee}
+.plat[data-p="instagram"] .ic{background:#d62976}
+.plat[data-p="facebook"] .ic{background:#1877f2}
+.plat[data-p="x"] .ic{background:#000;border:1px solid #34343f}
+.plat b{display:block;font-size:16px;line-height:1.2}
+.plat span{display:block;color:#a9abb7;font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.35}
+.plat .tick{margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #4a4a58;display:grid;place-items:center;font-size:13px;font-weight:900;color:transparent}
+.plat.on .tick{background:#fff;color:#111;border-color:#fff}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:12px 0 8px}
+.nav-inner{display:flex;flex-wrap:wrap;gap:8px}
+.nav a{text-decoration:none;font-weight:800;font-size:14px;background:var(--panel);border:1px solid var(--line);padding:10px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--pink);color:var(--pink)}
+
+/* Sections */
+section{scroll-margin-top:76px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.num{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--black);color:#fff;display:grid;place-items:center;font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-weight:900;box-shadow:4px 4px 0 var(--hero-a),-4px -4px 0 var(--hero-b)}
+@media(prefers-color-scheme:dark){.num{background:#fff;color:#111}}
+h2{font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:clamp(24px,4vw,32px);margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);line-height:1.55;margin:5px 0 0}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.wide{grid-column:1/-1}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+.field small{color:var(--muted);display:block;margin-top:6px;line-height:1.4}
+input,select,textarea{width:100%;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;min-height:48px;outline:none}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 20%,transparent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.output{margin-top:18px}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);line-height:1.55;background:var(--panel2)}
+.result-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.result-card h3{margin:0;font-size:16px}
+.tag{font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--pink)}
+.result-card p{margin:0;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.result-card .btn{align-self:flex-start;padding:9px 14px;min-height:40px;font-size:14px}
+.result-card .count{color:var(--muted);font-size:13px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 12px;font-weight:700;min-height:40px}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+.chip.on{background:var(--black);color:#fff;border-color:var(--black)}
+@media(prefers-color-scheme:dark){.chip.on{background:#fff;color:#111}}
+.note{background:color-mix(in srgb,var(--cyan) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--cyan) 35%,var(--line));border-radius:14px;padding:14px 16px;line-height:1.6}
+.note b{color:var(--cyan)}
+.warnbox{background:color-mix(in srgb,var(--pink) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--pink) 32%,var(--line));border-radius:14px;padding:14px 16px;line-height:1.6}
+
+/* Posting time */
+.slot{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.slot.best{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.slot .time{font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:28px;font-weight:900}
+.slot .lbl{color:var(--muted);font-weight:700;margin-top:2px}
+.meter{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:12px 0 8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--hero-a),var(--hero-b));border-radius:99px}
+.slot small{color:var(--muted);font-weight:700}
+.nextbox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--black);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+.nextbox .big{font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:26px;font-weight:900}
+.nextbox span{color:#b9bbc6}
+
+/* Profile */
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.score-wrap{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center}
+.ring{width:180px;height:180px;margin:auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .score{font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:48px;font-weight:900;line-height:1}
+.ring .grade{color:var(--muted);font-weight:800}
+.rec{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.rec li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.5;display:flex;gap:10px}
+.rec .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;margin-top:1px}
+.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.kpis4{grid-template-columns:repeat(4,1fr)}
+.kpi{background:var(--panel2);border-radius:14px;padding:14px;text-align:center}
+.kpi b{font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:24px;display:block}.kpi span{color:var(--muted);font-size:13px;font-weight:700}
+
+/* Plan */
+.day{border:1px solid var(--line);border-radius:16px;padding:16px}
+.day .d{font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-weight:900;font-size:18px}
+.day p{color:var(--muted);line-height:1.55;margin:8px 0}
+.day .meta{font-weight:800;font-size:13px;color:var(--cyan)}
+
+footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10px;font-size:14px}
+#toast{opacity:0;visibility:hidden;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#111;color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;z-index:50;transition:transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.score-wrap{grid-template-columns:1fr}.platforms{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  .wrap{padding:0 12px 48px}.card{padding:17px;border-radius:18px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:7px}.hstat{padding:10px}.hstat b{font-size:18px}.hstat span{font-size:11px}
+  .platforms{gap:8px}.plat{padding:11px;gap:9px}.plat .ic{width:36px;height:36px;font-size:18px;border-radius:10px}.plat b{font-size:15px}.plat span{font-size:11.5px}.plat .tick{display:none}
+  .kpis{grid-template-columns:1fr 1fr 1fr;gap:7px}.kpis4{grid-template-columns:1fr 1fr}.kpi b{font-size:19px}
+  .nav a{font-size:13px;padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body data-platform="tiktok">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><i></i> Real growth tools — no fake views, likes or bots</span>
+    <h1>Want more views?<br><span class="c">Stronger content,</span> <span class="p">real growth.</span></h1>
+    <p class="lead" id="heroLead">Captions, hashtags, best posting times, video ideas and a profile check for TikTok — tuned for a Pakistan audience. Copy what you like and post it straight away.</p>
+
+    <div class="platforms" role="group" aria-label="Choose a platform">
+      <button type="button" class="plat on" data-p="tiktok" aria-pressed="true">
+        <span class="ic" aria-hidden="true">&#9834;</span>
+        <span><b>TikTok</b><span>Videos &amp; captions</span></span><span class="tick" aria-hidden="true">&#10003;</span>
+      </button>
+      <button type="button" class="plat" data-p="instagram" aria-pressed="false">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg></span>
+        <span><b>Instagram</b><span>Reels, posts &amp; carousels</span></span><span class="tick" aria-hidden="true">&#10003;</span>
+      </button>
+      <button type="button" class="plat" data-p="facebook" aria-pressed="false">
+        <span class="ic" aria-hidden="true">f</span>
+        <span><b>Facebook</b><span>Page, Reels &amp; groups</span></span><span class="tick" aria-hidden="true">&#10003;</span>
+      </button>
+      <button type="button" class="plat" data-p="x" aria-pressed="false">
+        <span class="ic" aria-hidden="true">&#120143;</span>
+        <span><b>X (Twitter)</b><span>Posts, threads &amp; polls</span></span><span class="tick" aria-hidden="true">&#10003;</span>
+      </button>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-pink" href="#caption" id="heroCapBtn">Generate captions</a>
+      <a class="btn btn-ghost" href="#ideas" id="heroIdeaBtn">Get a video idea</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>4</b><span>platforms</span></div>
+      <div class="hstat"><b>6</b><span>tools on each</span></div>
+      <div class="hstat"><b>10</b><span>niches covered</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Tools">
+    <div class="nav-inner">
+      <a href="#caption" id="navCaption">Caption + Hashtags</a>
+      <a href="#time">Posting Time</a>
+      <a href="#ideas" id="navIdeas">Video Ideas</a>
+      <a href="#profile">Profile Checker</a>
+      <a href="#plan">7-Day Plan</a>
+      <a href="#engagement">Engagement</a>
+    </div>
+  </nav>
+
+  <!-- 1 CAPTION -->
+  <section id="caption">
+    <div class="card">
+      <div class="sec-head"><div class="num">1</div><div>
+        <h2 id="capH">Caption + Hashtag Generator</h2>
+        <p class="sub" id="capSub">Enter your video topic and pick a niche — you will get 6 ready-to-post TikTok captions, each with the right hashtags.</p>
+      </div></div>
+      <div class="grid g2">
+        <div class="field wide"><label for="capTopic" id="capTopicLabel">Video topic</label>
+          <input id="capTopic" type="text" placeholder="Example: the most famous chaat in Sialkot" maxlength="90"></div>
+        <div class="field"><label for="capNiche">Niche</label><select id="capNiche"></select></div>
+        <div class="field"><label for="capGoal">What is your goal?</label>
+          <select id="capGoal">
+            <option value="comments">More comments</option>
+            <option value="shares">More shares</option>
+            <option value="saves">More saves</option>
+            <option value="followers">New followers</option>
+          </select></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-pink" id="capBtn">Generate captions</button>
+        <button class="btn btn-soft" id="capShuffle" hidden>Show different ones</button>
+      </div>
+      <div class="output" id="capOut"></div>
+    </div>
+  </section>
+
+  <!-- 2 POSTING TIME -->
+  <section id="time">
+    <div class="card">
+      <div class="sec-head"><div class="num">2</div><div>
+        <h2>Best Posting Time</h2>
+        <p class="sub" id="timeSub">General estimates for TikTok, based on everyday routines of a Pakistan audience, by niche. It also checks your phone clock and tells you the next best slot.</p>
+      </div></div>
+      <div class="grid g2">
+        <div class="field"><label for="timeNiche">Niche</label><select id="timeNiche"></select></div>
+        <div class="field"><label for="timeDay">Day</label>
+          <select id="timeDay">
+            <option value="today">Today</option><option value="weekday">Weekday (Mon–Thu)</option>
+            <option value="friday">Friday</option><option value="weekend">Weekend (Sat–Sun)</option>
+          </select></div>
+      </div>
+      <div class="output" id="timeOut"></div>
+      <div class="note" id="timeNote" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- 3 IDEAS -->
+  <section id="ideas">
+    <div class="card">
+      <div class="sec-head"><div class="num">3</div><div>
+        <h2 id="ideaH">Video Ideas Generator</h2>
+        <p class="sub" id="ideaSub">Every idea comes with a first-3-seconds hook, the video flow, and a closing call to action — ready to shoot.</p>
+      </div></div>
+      <div class="grid g3">
+        <div class="field"><label for="ideaNiche">Niche</label><select id="ideaNiche"></select></div>
+        <div class="field"><label for="ideaFormat">Format</label><select id="ideaFormat"></select></div>
+        <div class="field"><label for="ideaCount">How many ideas?</label>
+          <select id="ideaCount"><option>3</option><option selected>6</option><option>9</option></select></div>
+      </div>
+      <div class="actions"><button class="btn btn-pink" id="ideaBtn">Get ideas</button></div>
+      <div class="output" id="ideaOut"></div>
+    </div>
+  </section>
+
+  <!-- 4 PROFILE -->
+  <section id="profile">
+    <div class="card">
+      <div class="sec-head"><div class="num">4</div><div>
+        <h2 id="pfH">Profile Checker</h2>
+        <p class="sub" id="pfSub">Enter your TikTok profile details — you will get a score and a clear list of what to fix first. No login needed.</p>
+      </div></div>
+      <div class="grid g3">
+        <div class="field"><label for="pfUser" id="pfUserLabel">Username</label><input id="pfUser" type="text" placeholder="@yourname" maxlength="60"></div>
+        <div class="field"><label for="pfFollowers">Followers</label><input id="pfFollowers" type="number" min="0" inputmode="numeric" placeholder="Example: 2500"></div>
+        <div class="field"><label for="pfFollowing">Following</label><input id="pfFollowing" type="number" min="0" inputmode="numeric" placeholder="Example: 180"></div>
+        <div class="field"><label for="pfVideos" id="pfTotalLabel">Total videos</label><input id="pfVideos" type="number" min="0" inputmode="numeric" placeholder="Example: 64"></div>
+        <div class="field"><label for="pfViews" id="pfAvgLabel">Average views per video</label><input id="pfViews" type="number" min="0" inputmode="numeric" placeholder="Example: 1200"></div>
+        <div class="field"><label for="pfPosts" id="pfPerWeekLabel">Videos per week</label><input id="pfPosts" type="number" min="0" max="70" inputmode="numeric" placeholder="Example: 5"></div>
+      </div>
+      <div class="field" style="margin-top:14px"><label for="pfBio" id="pfBioLabel">Bio (exactly as it appears on your profile)</label>
+        <textarea id="pfBio" maxlength="160" placeholder="Paste your bio here…"></textarea></div>
+      <div class="field" style="margin-top:14px"><label>Does your profile have these? (tap to turn on)</label>
+        <div class="toggles" id="pfToggles">
+          <button type="button" class="chip" data-k="photo">Clear profile photo</button>
+          <button type="button" class="chip" data-k="niche">One clear niche</button>
+          <button type="button" class="chip" data-k="pinned">3 pinned videos</button>
+          <button type="button" class="chip" data-k="link">Link / WhatsApp CTA</button>
+          <button type="button" class="chip" data-k="playlist">A playlist</button>
+        </div></div>
+      <div class="actions"><button class="btn btn-pink" id="pfBtn">Check my profile</button></div>
+      <div class="output" id="pfOut"></div>
+    </div>
+  </section>
+
+  <!-- 5 PLAN -->
+  <section id="plan">
+    <div class="card">
+      <div class="sec-head"><div class="num">5</div><div>
+        <h2>7-Day Content Plan</h2>
+        <p class="sub" id="planSub">A ready TikTok plan for the whole week — what to make each day and when to post it. Copy or download it and keep it handy.</p>
+      </div></div>
+      <div class="grid g2">
+        <div class="field"><label for="planNiche">Niche</label><select id="planNiche"></select></div>
+        <div class="field"><label for="planLevel" id="planLevelLabel">Videos per day</label>
+          <select id="planLevel"><option value="1">1 video / day</option><option value="2">2 videos / day</option></select></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-pink" id="planBtn">Build my plan</button>
+        <button class="btn btn-soft" id="planCopy" hidden>Copy plan</button>
+        <button class="btn btn-soft" id="planDl" hidden>Download plan (.txt)</button>
+      </div>
+      <div class="output" id="planOut"></div>
+    </div>
+  </section>
+
+  <!-- 6 ENGAGEMENT + HASHTAG BANK -->
+  <section id="engagement">
+    <div class="card">
+      <div class="sec-head"><div class="num">6</div><div>
+        <h2>Engagement Calculator + Hashtag Bank</h2>
+        <p class="sub" id="enSub">Enter a video's numbers to see how it really performed. Below that, niche hashtags — tap one and it copies.</p>
+      </div></div>
+      <div class="grid g3">
+        <div class="field"><label for="enViews" id="enViewsLabel">Views</label><input id="enViews" type="number" min="0" inputmode="numeric" placeholder="10000"></div>
+        <div class="field"><label for="enLikes">Likes</label><input id="enLikes" type="number" min="0" inputmode="numeric" placeholder="800"></div>
+        <div class="field"><label for="enComments" id="enCommentsLabel">Comments</label><input id="enComments" type="number" min="0" inputmode="numeric" placeholder="60"></div>
+        <div class="field"><label for="enShares" id="enSharesLabel">Shares</label><input id="enShares" type="number" min="0" inputmode="numeric" placeholder="45"></div>
+        <div class="field"><label for="enSaves" id="enSavesLabel">Saves</label><input id="enSaves" type="number" min="0" inputmode="numeric" placeholder="90"></div>
+        <div class="field"><label>&nbsp;</label><button class="btn btn-pink" id="enBtn" style="width:100%">Calculate</button></div>
+      </div>
+      <div class="output" id="enOut"></div>
+
+      <h3 style="font-family:Archivo,'Plus Jakarta Sans',sans-serif;margin:26px 0 6px;font-size:20px">Hashtag Bank</h3>
+      <p class="sub" id="bankSub" style="margin-bottom:12px"></p>
+      <div class="field" style="max-width:340px"><label for="bankNiche">Niche</label><select id="bankNiche"></select></div>
+      <div class="output" id="bankOut"></div>
+    </div>
+  </section>
+
+  <div class="warnbox" style="margin-top:26px">
+    <b>The honest truth:</b> buying fake views, likes or followers kills your reach on every platform — TikTok, Instagram, Facebook and X all detect it, and it can get your account restricted or banned. That is why none of that is here. What actually works is a strong first line, posting consistently, and replying to people. These tools help with exactly that.
+  </div>
+
+  <footer>Social Media Growth Tools — TikTok, Instagram, Facebook &amp; X.<br>One good post a day, for 30 days. Then watch the difference.</footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var NICHES = {
+  comedy:{label:"Comedy / Funny",
+    tags:["funny","comedy","funnyvideos","desicomedy","pakistanicomedy","hilarious","memes","relatable","funnyreels","pakistan","desi","viralvideo"],
+    topics:["Reacting to getting scolded by Mom","Splitting the tea bill with a friend","The night before an exam","The whole house when the power goes out","Questions relatives always ask","Phone battery at 1% panic","Salary day spending","Riding a bike in the rain"],
+    slots:[["12:30",72,"Lunch break"],["19:00",88,"Evening"],["21:30",96,"Night — best time"],["23:00",80,"Late night"]]},
+  food:{label:"Food",
+    tags:["foodie","foodlover","pakistanifood","streetfood","desifood","foodtok","recipe","chaat","biryani","lahorefood","karachifood","foodreview"],
+    topics:["The cheapest biryani in the city","Restaurant-style chaat at home","A full meal for Rs 200","Mom's home cooking","A hidden street food spot","A 5-minute recipe","The best breakfast with chai","A secret BBQ recipe"],
+    slots:[["11:30",78,"Before lunch"],["13:00",84,"Lunch time"],["18:30",92,"Evening — hungry hour"],["21:00",88,"Dinner time"]]},
+  fashion:{label:"Fashion / Style",
+    tags:["fashion","ootd","style","pakistanifashion","kurta","outfit","fashiontok","desistyle","wintercollection","summeroutfit","styling","trending"],
+    topics:["One kurta, 3 looks","A premium look on a budget","Outfit ideas for a wedding","Light colours for summer heat","Matching shoes with your outfit","Giving old clothes a new look","Planning an Eid outfit","Simple everyday style"],
+    slots:[["12:00",74,"Midday"],["17:30",86,"Evening"],["20:00",94,"Night — best time"],["22:00",82,"Late evening"]]},
+  tech:{label:"Tech / Mobile Tips",
+    tags:["tech","techtok","mobiletips","androidtips","iphone","gadgets","techtips","smartphone","apps","techreview","pakistanitech","howto"],
+    topics:["Make your phone battery last longer","A hidden WhatsApp setting","Make your camera look like a DSLR","Speed up a slow phone","Free apps that are actually useful","Why your phone heats up","How to free up storage","3 online safety settings"],
+    slots:[["10:00",70,"Morning"],["14:00",76,"Afternoon"],["19:30",90,"Evening"],["22:30",95,"Night — best time"]]},
+  business:{label:"Business / Marketing",
+    tags:["business","smallbusiness","marketing","entrepreneur","onlinebusiness","pakistanibusiness","sales","branding","socialmediamarketing","startup","ecommerce","businesstips"],
+    topics:["Bringing a small shop online","Taking orders on WhatsApp","Getting customers to come back","The right way to share your price","Selling through TikTok and Instagram","Packaging builds your brand","The mistake people make with offers","How I got my first customer"],
+    slots:[["09:00",80,"Morning — work starts"],["13:00",74,"Lunch break"],["18:00",88,"Evening"],["21:00",92,"Night — best time"]]},
+  motivation:{label:"Motivation",
+    tags:["motivation","motivational","success","mindset","nevergiveup","hardwork","inspiration","urduquotes","zindagi","positivevibes","goals","selfimprovement"],
+    topics:["Listen to this before you give up","The power of waking up early","Answering 'what will people say?'","When hard work pays off","The value of time","Believing in yourself","Small habits, big difference","The lesson in hard times"],
+    slots:[["06:30",88,"Morning — best time"],["12:30",72,"Midday"],["19:00",84,"Evening"],["22:00",90,"Night, before sleep"]]},
+  travel:{label:"Travel",
+    tags:["travel","travelpakistan","northernareas","hunza","skardu","tourism","wanderlust","traveltok","beautifulpakistan","roadtrip","mountains","explore"],
+    topics:["The northern areas on a budget","A hidden beautiful place","Preparing for a road trip","A picnic spot near the city","Morning views in the mountains","Saving money while travelling","A train journey","Exploring old streets"],
+    slots:[["11:00",76,"Daytime"],["16:00",84,"Late afternoon"],["19:30",92,"Evening — best time"],["21:30",86,"Night"]]},
+  education:{label:"Education / Learning",
+    tags:["education","learning","studytips","englishlearning","exam","students","knowledge","onlinelearning","skills","urdu","seekho","facts"],
+    topics:["Learning spoken English the easy way","A trick to remember things for exams","5 new words every day","Learning a skill from your phone","An easy maths trick","How to make good notes","Preparing for an interview","Basic computer skills"],
+    slots:[["07:00",82,"Morning"],["15:00",78,"After school/college"],["19:00",90,"Evening — best time"],["21:30",86,"Night"]]},
+  beauty:{label:"Beauty / Makeup",
+    tags:["beauty","makeup","skincare","beautytips","makeuptutorial","glowup","desimakeup","haircare","beautytok","naturalbeauty","mehndi","bridal"],
+    topics:["A homemade glow face pack","A 5-minute makeup look","A desi remedy for hair","Wedding guest makeup","Foundation for your skin type","Easy mehndi designs","A simple daily skincare routine","Making lipstick last longer"],
+    slots:[["12:00",78,"Midday"],["17:00",88,"Evening"],["20:30",95,"Night — best time"],["22:30",84,"Late evening"]]},
+  fitness:{label:"Fitness / Health",
+    tags:["fitness","gym","workout","health","fitnessmotivation","homeworkout","weightloss","desifitness","exercise","healthylifestyle","bodybuilding","sehat"],
+    topics:["A home workout without a gym","Exercises to reduce belly fat","A 10-minute morning routine","Protein on a budget","The benefits of walking","Exercises for back pain","Small changes to your diet","A 30-day challenge"],
+    slots:[["06:00",90,"Morning — best time"],["12:30",70,"Midday"],["17:30",86,"Evening gym time"],["21:00",82,"Night"]]}
+};
+
+var LOCAL_TAGS = ["pakistan","desi","urdu","pakistani"];
+
+var PLATFORMS = {
+tiktok:{
+  name:"TikTok", unit:"video", units:"videos", reach:"views", shift:0,
+  lead:"Captions, hashtags, best posting times, video ideas and a profile check for TikTok — tuned for a Pakistan audience. Copy what you like and post it straight away.",
+  heroCap:"Generate captions", heroIdea:"Get a video idea", navCap:"Caption + Hashtags", navIdeas:"Video Ideas",
+  capH:"Caption + Hashtag Generator",
+  capSub:"Enter your video topic and pick a niche — you will get 6 ready-to-post TikTok captions, each with the right hashtags.",
+  topicLabel:"Video topic", topicPh:"Example: the most famous chaat in Sialkot", capBtn:"Generate captions", capNote:"the first line is your hook — it is what people see first. Keep hashtags to 5–8; more does not help.",
+  goals:{comments:"More comments",shares:"More shares",saves:"More saves",followers:"New followers"},
+  broad:["fyp","foryou","viral","trending","tiktokpakistan"],
+  hash:{broad:2,niche:4,local:1,topic:true,advice:"5–8 hashtags per video is enough: 2 broad, 3–4 niche, 1–2 Pakistan ones."},
+  cta:{comments:"Tell me in the comments — agree or disagree?",shares:"Share this with someone who needs to see it.",saves:"Save this for later — you will need it.",followers:"Follow for more like this, every day."},
+  templates:[
+    ["Hook","Stop scrolling — nobody talks about this side of {T}."],
+    ["Question","Be honest: have you ever tried {T}?"],
+    ["Story","What happened with {T} yesterday surprised even me. Watch till the end."],
+    ["Short & sharp","{Tc}. That is it. That is the post."],
+    ["Mistake","The biggest mistake people make with {T} — and how to fix it."],
+    ["Challenge","Try {T} for 3 days and tell me what changed."]
+  ],
+  ideaH:"Video Ideas Generator",
+  ideaSub:"Every idea comes with a first-3-seconds hook, the video flow, and a closing call to action — ready to shoot.",
+  hookLabel:"Hook (first 3 seconds)",
+  formats:{
+    talking:{label:"Talking to camera",flow:"Look straight into the camera and cover 3 points in 20–35 seconds. Put each point as text on screen.",hook:"Nobody tells you these 3 things about {t}…"},
+    list:{label:"List / Top 3–5",flow:"Give each item 4–5 seconds. Save the best item for last so people watch till the end.",hook:"{tc} — number 3 is the best one, watch till the end."},
+    story:{label:"Story",flow:"Show the result first, then tell what happened. Keep a twist in the middle and a lesson at the end.",hook:"What happened with {t} is something I will never forget…"},
+    challenge:{label:"Challenge / trying it",flow:"Announce the challenge, show the process in fast-forward, reveal the result at the end. Ask viewers to try it too.",hook:"I tried {t} — the result surprised me."},
+    beforeafter:{label:"Before → After",flow:"Show the 'before' for just 2 seconds, then the process, then hold the 'after' for 3 seconds. Cut on the beat.",hook:"{tc} — look at the before and after."}
+  },
+  analytics:"timing only helps. The real difference comes from your first-3-seconds hook and watch time. Keep checking <b>TikTok Analytics → Followers → Most active times</b> too — that is your real audience.",
+  profile:{h:"Profile Checker",sub:"Enter your TikTok profile details — you will get a score and a clear list of what to fix first. No login needed.",
+    userLabel:"Username",userPh:"@yourname",totalLabel:"Total videos",avgLabel:"Average views per video",perWeekLabel:"Videos per week",
+    bioMax:160,bioIdeal:[30,120],bioExample:"One easy recipe every day | Lahore | WhatsApp to order",
+    freq:{great:7,good:4,ok:2},freqAdvice:"One video a day for 30 days — that is the real formula.",
+    ratio:[1,0.4,0.15],total:[50,15],
+    toggles:{
+      photo:["Clear profile photo","You have a clear profile photo — people recognise your face or logo.","Use a clear profile photo — your face or a clean logo, recognisable from a distance."],
+      niche:["One clear niche","You have one clear niche — the algorithm knows who to show your videos to.","Stick to one niche. Comedy today, food tomorrow — that stops your reach."],
+      pinned:["3 pinned videos","Your 3 pinned videos are set — new visitors understand you instantly.","Pin your 3 best videos — that is what a new visitor watches first."],
+      link:["Link / WhatsApp CTA","You have a link/CTA — turning views into customers or followers is easy.","Add a link or WhatsApp CTA to your bio, or your views go to waste."],
+      playlist:["A playlist","You have a playlist — people watch one video after another.","Create a playlist so people watch your videos like a series."]
+    }},
+  planSub:"A ready TikTok plan for the whole week — what to make each day and when to post it. Copy or download it and keep it handy.",
+  planTypes:[
+    ["Teach something","Share one easy trick or tip that people will want to save."],
+    ["Tell a story","Share a real experience — people connect with a person, not just a topic."],
+    ["Make a list","Top 3 or 5 things, with the best one saved for last."],
+    ["Answer a question","Take a question from your comments and make a video on it."],
+    ["Try something / challenge","Try something new and show the result."],
+    ["Before → After","Show a transformation — this format gets shared a lot."],
+    ["Best of the week","Take this week's best-performing video and make part 2 on the same topic."]
+  ],
+  planRule:"hook in the first 3 seconds, one question at the end, and reply to comments within the first hour. Miss a day? Post 2 videos the next day — do not break the streak.",
+  eng:{views:"Views",comments:"Comments",shares:"Shares",saves:"Saves",tiers:[12,7,4,2]}
+},
+instagram:{
+  name:"Instagram", unit:"post", units:"posts/Reels", reach:"reach", shift:30,
+  lead:"Captions, hashtags, best posting times, Reel and carousel ideas and a profile check for Instagram — tuned for a Pakistan audience. Copy what you like and post it straight away.",
+  heroCap:"Generate captions", heroIdea:"Get a content idea", navCap:"Caption + Hashtags", navIdeas:"Content Ideas",
+  capH:"Caption + Hashtag Generator",
+  capSub:"Enter your Reel or post topic and pick a niche — you will get 6 ready-to-post Instagram captions, each with the right hashtags.",
+  topicLabel:"Reel / post topic", topicPh:"Example: the most famous chaat in Sialkot", capBtn:"Generate captions", capNote:"only the first line shows before '…more', so the hook must be in line one. Put hashtags after the caption, not inside it.",
+  goals:{comments:"More comments",shares:"More shares (sends)",saves:"More saves",followers:"New followers"},
+  broad:["reels","explorepage","instagood","viralreels","trendingreels","reelsinstagram"],
+  hash:{broad:3,niche:6,local:1,topic:true,advice:"8–12 hashtags per post: 3 broad, 5–6 niche, 1–2 Pakistan ones. Put them after the caption."},
+  cta:{comments:"Tell me in the comments — agree or disagree?",shares:"Send this to someone who needs it.",saves:"Save this for later — future you will thank you.",followers:"Follow for more like this, every day."},
+  templates:[
+    ["Hook","POV: you finally found {T} that actually works."],
+    ["Question","Be honest — have you tried {T} yet?"],
+    ["Save-worthy","Save this before you forget: {T}, explained simply."],
+    ["Story","I was not expecting {T} to turn out like this…"],
+    ["Mistake","Stop making this mistake with {T}."],
+    ["Watch / swipe","{Tc} — watch or swipe till the end, the last part matters most."]
+  ],
+  ideaH:"Content Ideas Generator",
+  ideaSub:"Reels, carousels and Stories — every idea comes with a hook, the flow, and a closing call to action.",
+  hookLabel:"Hook (first line / first 2 seconds)",
+  formats:{
+    reel:{label:"Reel — talking to camera",flow:"Hook in the first 2 seconds, cover 3 points in 20–40 seconds, and put the main point as text on the cover so your grid looks clean.",hook:"Stop scrolling — nobody talks about this side of {t}."},
+    carousel:{label:"Carousel post",flow:"Slide 1 is the hook, slides 2–5 give one point each, the last slide asks a question or says 'save this'. Carousels get saved and shown again.",hook:"{tc} — swipe to the end, the last slide is the one people save."},
+    story:{label:"Story sequence",flow:"3–5 Stories: a poll sticker first, then the answer, then a question box. Story replies turn viewers into real followers.",hook:"Quick poll: have you tried {t}?"},
+    challenge:{label:"Challenge / trying it",flow:"Announce it in a Reel, show the process fast, reveal the result, and ask followers to try it and tag you.",hook:"I tried {t} for 7 days — day 7 surprised me."},
+    beforeafter:{label:"Before → After Reel",flow:"Show the 'before' for 2 seconds, cut on the beat to the process, hold the 'after' for 3 seconds. Add trending audio at low volume.",hook:"{tc} — wait for the after."}
+  },
+  analytics:"timing only helps. Saves and sends (shares) push Instagram reach the most. Keep checking <b>Insights → Total followers → Most active times</b> too — that is your real audience.",
+  profile:{h:"Profile Checker",sub:"Enter your Instagram profile details — you will get a score and a clear list of what to fix first. No login needed.",
+    userLabel:"Username",userPh:"@yourname",totalLabel:"Total posts + Reels",avgLabel:"Average reach per post",perWeekLabel:"Posts / Reels per week",
+    bioMax:150,bioIdeal:[30,120],bioExample:"Daily recipes from Lahore | New Reel 7 PM | Order on WhatsApp",
+    freq:{great:5,good:3,ok:2},freqAdvice:"Aim for a Reel or post most days, and Stories every day.",
+    ratio:[0.8,0.3,0.1],total:[50,15],
+    toggles:{
+      photo:["Clear profile photo","You have a clear profile photo — people recognise your face or logo in Stories and comments.","Use a clear profile photo — your face or a clean logo, recognisable at small size."],
+      niche:["One clear niche","You have one clear niche — Instagram knows who to show your Reels to.","Stick to one niche. Comedy today, food tomorrow — that stops your reach."],
+      pinned:["3 pinned posts","Your 3 pinned posts are set — new visitors understand you instantly.","Pin your 3 best posts/Reels — that is what a new visitor opens first."],
+      link:["Link in bio","You have a link in bio — turning profile visits into orders or followers is easy.","Add a link in bio (WhatsApp or your shop), or your profile visits go to waste."],
+      playlist:["Story highlights","You have Story highlights — new visitors can binge your best content.","Create Story highlights with clear covers: About, Prices, Reviews, FAQs."]
+    }},
+  planSub:"A ready Instagram plan for the whole week — Reels, carousels and Stories, and when to post them. Copy or download it and keep it handy.",
+  planTypes:[
+    ["Teach with a Reel","One easy trick or tip, hook in the first 2 seconds, main point on the cover."],
+    ["Carousel list","Top 3–5 points, one per slide, last slide says 'save this'."],
+    ["Story poll + Q&A","Poll sticker in the morning, answer the results in Stories by evening."],
+    ["Answer a comment / DM","Reply to a real question with a Reel — it shows you listen."],
+    ["Challenge / try it","Try something new on camera and show the result."],
+    ["Before → After Reel","A transformation cut on the beat — this format gets sent to friends a lot."],
+    ["Best of the week","Remake this week's best Reel with a stronger first line, and check Insights."]
+  ],
+  planRule:"hook in the first line, one question at the end, Stories every day, and reply to comments within the first hour.",
+  eng:{views:"Reach",comments:"Comments",shares:"Shares",saves:"Saves",tiers:[8,5,2.5,1]}
+},
+facebook:{
+  name:"Facebook", unit:"post", units:"posts", reach:"reach", shift:-90,
+  lead:"Captions, hashtags, best posting times, post and Reel ideas and a Page check for Facebook — tuned for a Pakistan audience. Copy what you like and post it straight away.",
+  heroCap:"Generate captions", heroIdea:"Get a content idea", navCap:"Caption + Hashtags", navIdeas:"Content Ideas",
+  capH:"Post Caption + Hashtag Generator",
+  capSub:"Enter your post or Reel topic and pick a niche — you will get 6 ready-to-post Facebook captions. Facebook needs only 1–3 hashtags.",
+  topicLabel:"Post / Reel topic", topicPh:"Example: the most famous chaat in Sialkot", capBtn:"Generate captions", capNote:"the first line decides whether people tap 'See more'. On Facebook, comments push a post further than hashtags do.",
+  goals:{comments:"More comments",shares:"More shares",saves:"More saves",followers:"New Page followers"},
+  broad:["viral","trending","facebookreels","mustwatch"],
+  hash:{broad:1,niche:2,local:0,topic:false,advice:"1–3 hashtags is enough on Facebook — more looks spammy. The first line and the comments matter far more."},
+  cta:{comments:"Share your experience in the comments — I read every one.",shares:"Share this so more people can benefit.",saves:"Save this post so you can find it later.",followers:"Follow the Page for more like this, every day."},
+  templates:[
+    ["Hook","Most people get {T} wrong — here is what actually works."],
+    ["Question","Quick question for everyone: what is your experience with {T}?"],
+    ["Story","Yesterday something happened with {T} that I had to share with you all."],
+    ["Helpful guide","A simple guide to {T} — no complicated words, just what works."],
+    ["Mistake","The biggest mistake I see people make with {T}, and how to fix it."],
+    ["Community","People in our area keep asking about {T}. Here is my honest answer."]
+  ],
+  ideaH:"Content Ideas Generator",
+  ideaSub:"Reels, photo posts, Lives and group posts — every idea comes with a hook, the flow, and a closing call to action.",
+  hookLabel:"Hook (first line)",
+  formats:{
+    reel:{label:"Reel",flow:"Hook in the first 3 seconds, cover 3 points in 20–40 seconds, captions on screen — most people watch Facebook on mute.",hook:"Most people get {t} wrong. Watch this."},
+    photo:{label:"Photo post",flow:"One strong photo, first line is the hook, then 3–4 short lines. End with a question — comments push the post to more people.",hook:"Most people get {t} wrong. Here is the proof."},
+    live:{label:"Live session",flow:"Announce it a day before, go live for 15–30 minutes, answer comments by name. Facebook shows Lives to your followers first.",hook:"Going live to talk about {t} — bring your questions."},
+    group:{label:"Group post",flow:"Post in 2–3 relevant Pakistani groups as a genuine question or helpful guide, not an ad. Reply to every comment.",hook:"Assalam-o-Alaikum everyone — what is your experience with {t}?"},
+    beforeafter:{label:"Before → After",flow:"Two photos or a short Reel: 'before' first, then the result. Transformations get shared in family groups a lot.",hook:"{tc} — look at the before and after."}
+  },
+  analytics:"timing only helps. Comments and shares push Facebook reach the most. Keep checking <b>Meta Business Suite → Insights → Audience</b> too — that is your real audience.",
+  profile:{h:"Page & Profile Checker",sub:"Enter your Facebook Page or profile details — you will get a score and a clear list of what to fix first. No login needed.",
+    userLabel:"Page / profile name",userPh:"Example: SQA Agency",totalLabel:"Total posts",avgLabel:"Average reach per post",perWeekLabel:"Posts per week",
+    bioMax:255,bioIdeal:[40,180],bioExample:"Fresh homemade food in Sialkot. Order on WhatsApp — delivery across the city.",
+    freq:{great:7,good:4,ok:2},freqAdvice:"One post a day for 30 days — Facebook rewards Pages that show up daily.",
+    ratio:[0.5,0.15,0.05],total:[50,15],
+    toggles:{
+      photo:["Clear profile / Page photo","You have a clear photo — people recognise your Page in comments and groups.","Use a clear profile/Page photo — your face or a clean logo, recognisable at small size."],
+      niche:["One clear topic","Your Page has one clear topic — Facebook knows who to show your posts to.","Stick to one topic. Comedy today, food tomorrow — that stops your reach."],
+      pinned:["Pinned post","Your pinned post is set — new visitors see your best offer or intro first.","Pin your best post — an intro, your prices, or how to order."],
+      link:["WhatsApp / message button","You have a WhatsApp or message button — turning viewers into customers is one tap.","Add a WhatsApp/message button to your Page, or interested people will just scroll past."],
+      playlist:["Cover photo","You have a cover photo that says what you do — it works like a free banner.","Add a cover photo that says what you offer and how to contact you."]
+    }},
+  planSub:"A ready Facebook plan for the whole week — posts, Reels, a Live and group posts, and when to publish them. Copy or download it and keep it handy.",
+  planTypes:[
+    ["Teach something","A Reel or photo post with one easy trick people will want to share."],
+    ["Personal story post","A real experience in 4–6 short lines, ending with a question."],
+    ["List post","Top 3 or 5 things, best one last, ask people to add theirs."],
+    ["Live Q&A","Announce it the day before, go live 15–30 minutes, answer by name."],
+    ["Group post","A helpful guide or genuine question in 2–3 relevant groups."],
+    ["Before → After","A transformation photo or Reel — families share these a lot."],
+    ["Best of the week","Remake the week's best post, and invite people who reacted to follow the Page."]
+  ],
+  planRule:"strong first line, one question at the end, and reply to comments within the first hour — comments are Facebook's fuel.",
+  eng:{views:"Reach",comments:"Comments",shares:"Shares",saves:"Saves",tiers:[6,3.5,1.5,0.7]}
+},
+x:{
+  name:"X (Twitter)", unit:"post", units:"posts", reach:"impressions", shift:-180,
+  lead:"Posts, threads, best posting times, content ideas and a profile check for X (Twitter) — tuned for a Pakistan audience. Every generated post fits the 280-character limit.",
+  heroCap:"Write a post", heroIdea:"Get a content idea", navCap:"Post Generator", navIdeas:"Content Ideas",
+  capH:"Post Generator (280 characters)",
+  capSub:"Enter your topic and pick a niche — you will get 6 ready-to-post X posts, each under 280 characters with at most 2 hashtags.",
+  topicLabel:"Post topic", topicPh:"Example: the most famous chaat in Sialkot", capBtn:"Generate posts", capNote:"on X the first line is everything, and 1–2 hashtags maximum — more than that cuts your reach.",
+  goals:{comments:"More replies",shares:"More reposts",saves:"More bookmarks",followers:"New followers"},
+  broad:["viral","trending","mustread"],
+  hash:{broad:0,niche:1,local:0,topic:true,advice:"1–2 hashtags maximum on X. More than that cuts reach — put the energy into the first line instead."},
+  cta:{comments:"Agree or disagree?",shares:"Repost to help someone else.",saves:"Bookmark this for later.",followers:"Follow for more, every day."},
+  templates:[
+    ["Hot take","Unpopular opinion: {T} is easier than people make it look."],
+    ["Question","Honest question: what is your experience with {T}?"],
+    ["Lesson","I learned this the hard way: {T} rewards consistency, not luck."],
+    ["List teaser","3 things nobody tells you about {T}:"],
+    ["Story","What happened with {T} yesterday changed how I think about it."],
+    ["Challenge","Try {T} for 7 days. Report back."]
+  ],
+  ideaH:"Content Ideas Generator",
+  ideaSub:"Single posts, threads and polls — every idea comes with a hook, the flow, and a closing call to action.",
+  hookLabel:"Hook (first line)",
+  formats:{
+    single:{label:"Single post",flow:"One idea, first line is the hook, under 280 characters. Line breaks help. Post it, then reply to everyone in the first hour.",hook:"Unpopular opinion: {t} is easier than people make it look."},
+    thread:{label:"Thread (5–7 posts)",flow:"Post 1 promises the payoff, each next post gives one point, the last post sums up and asks for a repost. Number them 1/6, 2/6…",hook:"Everything I learned about {t}, in one thread:"},
+    poll:{label:"Poll",flow:"Ask a question people have strong opinions on, 2–4 options, 24 hours. Quote-post the result the next day with your take.",hook:"Honest answers only: how do you handle {t}?"},
+    list:{label:"List post",flow:"3–5 short lines, each one a point. Lists get bookmarked, and bookmarks push reach.",hook:"5 things nobody tells you about {t}:"},
+    story:{label:"Story post",flow:"Start with the result, then what happened, end with the lesson. Personal stories outperform plain advice on X.",hook:"What happened with {t} changed how I think about it."}
+  },
+  analytics:"timing only helps. Replies in the first hour push X reach the most. Note when replies come fastest on your own posts — that is your real audience's routine.",
+  profile:{h:"Profile Checker",sub:"Enter your X profile details — you will get a score and a clear list of what to fix first. No login needed.",
+    userLabel:"Username (handle)",userPh:"@yourname",totalLabel:"Total posts",avgLabel:"Average impressions per post",perWeekLabel:"Posts per week",
+    bioMax:160,bioIdeal:[30,140],bioExample:"Sharing what I learn about business in Pakistan. New thread every Friday.",
+    freq:{great:14,good:7,ok:3},freqAdvice:"Post at least once a day and reply to bigger accounts in your niche — X rewards daily presence.",
+    ratio:[2,0.8,0.25],total:[200,50],
+    toggles:{
+      photo:["Clear profile photo","You have a clear profile photo — people recognise you in replies and threads.","Use a clear profile photo — your face or a clean logo, recognisable at tiny size."],
+      niche:["One clear niche","You post about one clear niche — people know why to follow you.","Pick one main topic. Random posts about everything give nobody a reason to follow."],
+      pinned:["Pinned post","Your pinned post is set — new visitors see your best thread or intro first.","Pin your best thread or an intro post — it is your shop window."],
+      link:["Link in bio","You have a link in bio — turning profile visits into customers or followers is easy.","Add a link in bio (WhatsApp, shop or newsletter), or profile visits go to waste."],
+      playlist:["Header banner","You have a header banner that says what you do — free advertising on your profile.","Add a header banner that says what you post about and how to contact you."]
+    }},
+  planSub:"A ready X plan for the whole week — posts, a thread, a poll and reply days, and when to publish them. Copy or download it and keep it handy.",
+  planTypes:[
+    ["Hot take","One strong opinion in your niche, ending with a question."],
+    ["Teach with a thread","5–7 posts, one point each, best point near the end."],
+    ["Poll","A question people argue about, 2–4 options, 24 hours."],
+    ["List post","3–5 short lines people will bookmark."],
+    ["Story post","Result first, then what happened, then the lesson."],
+    ["Reply day","Reply helpfully to 10 bigger accounts in your niche, plus one post of your own."],
+    ["Best of the week","Quote-post your best post with a new angle, or turn it into a thread."]
+  ],
+  planRule:"strong first line, reply to everyone in the first hour, and spend as much time replying to others as posting your own.",
+  eng:{views:"Impressions",comments:"Replies",shares:"Reposts",saves:"Bookmarks",tiers:[4,2,1,0.4]}
+}
+};
+
+var platform = "tiktok";
+function P(){ return PLATFORMS[platform]; }
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pick(arr,n){var a=arr.slice(),out=[];while(a.length&&out.length<n){out.push(a.splice(Math.floor(Math.random()*a.length),1)[0])}return out}
+function shuffle(arr){return pick(arr,arr.length)}
+function cap1(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function low1(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+var toastTimer;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200)}
+function copyText(text,msg){
+  function done(){toast(msg||("Copied — paste it into "+P().name))}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — select the text and copy it manually")}document.body.removeChild(ta)}
+}
+function fillNiches(id){var s=$(id);Object.keys(NICHES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=NICHES[k].label;s.appendChild(o)})}
+["capNiche","timeNiche","ideaNiche","planNiche","bankNiche"].forEach(fillNiches);
+function nicheTags(key){
+  var tags=NICHES[key].tags;
+  if(platform!=="tiktok")tags=tags.filter(function(t){return t.indexOf("tok")<0});
+  return tags;
+}
+function emptyBox(html){return '<div class="empty">'+html+'</div>'}
+
+/* ---------- Platform switching ---------- */
+function setPlatform(key,announce){
+  platform=key;
+  var p=P();
+  document.body.setAttribute("data-platform",key);
+  document.title=p.name+" Growth Tools — TikTok, Instagram, Facebook & X";
+  Array.prototype.forEach.call(document.querySelectorAll(".plat"),function(b){
+    var on=b.getAttribute("data-p")===key;
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  $("heroLead").textContent=p.lead;
+  $("heroCapBtn").textContent=p.heroCap;
+  $("heroIdeaBtn").textContent=p.heroIdea;
+  $("navCaption").textContent=p.navCap;
+  $("navIdeas").textContent=p.navIdeas;
+  $("capH").textContent=p.capH;
+  $("capSub").textContent=p.capSub;
+  $("capTopicLabel").textContent=p.topicLabel;
+  $("capTopic").placeholder=p.topicPh;
+  $("capBtn").textContent=p.capBtn;
+  var goal=$("capGoal");
+  Array.prototype.forEach.call(goal.options,function(o){o.textContent=p.goals[o.value]});
+  $("timeSub").textContent="General estimates for "+p.name+", based on everyday routines of a Pakistan audience, by niche. It also checks your phone clock and tells you the next best slot.";
+  $("timeNote").innerHTML="<b>Remember:</b> "+p.analytics;
+  $("ideaH").textContent=p.ideaH;
+  $("ideaSub").textContent=p.ideaSub;
+  var fmt=$("ideaFormat"),prev=fmt.value;
+  fmt.innerHTML='<option value="any">Any format</option>'+Object.keys(p.formats).map(function(k){
+    return '<option value="'+k+'">'+esc(p.formats[k].label)+'</option>';
+  }).join("");
+  if(prev&&p.formats[prev])fmt.value=prev;
+  $("pfH").textContent=p.profile.h;
+  $("pfSub").textContent=p.profile.sub;
+  $("pfUserLabel").textContent=p.profile.userLabel;
+  $("pfUser").placeholder=p.profile.userPh;
+  $("pfTotalLabel").textContent=p.profile.totalLabel;
+  $("pfAvgLabel").textContent=p.profile.avgLabel;
+  $("pfPerWeekLabel").textContent=p.profile.perWeekLabel;
+  $("pfBio").maxLength=p.profile.bioMax;
+  Array.prototype.forEach.call($("pfToggles").querySelectorAll(".chip"),function(ch){
+    ch.textContent=p.profile.toggles[ch.getAttribute("data-k")][0];
+  });
+  $("planSub").textContent=p.planSub;
+  $("planLevelLabel").textContent=cap1(p.units.split("/")[0])+" per day";
+  $("planLevel").options[0].textContent="1 "+p.unit+" / day";
+  $("planLevel").options[1].textContent="2 "+p.units.split("/")[0]+" / day";
+  $("enSub").textContent="Enter a "+p.unit+"'s numbers to see how it really performed on "+p.name+". Below that, niche hashtags — tap one and it copies.";
+  $("enViewsLabel").textContent=p.eng.views;
+  $("enCommentsLabel").textContent=p.eng.comments;
+  $("enSharesLabel").textContent=p.eng.shares;
+  $("enSavesLabel").textContent=p.eng.saves;
+  $("bankSub").textContent="Pick a niche, then tap any hashtag to copy it. "+p.hash.advice;
+  /* Reset outputs so nothing from the other platform lingers */
+  $("capOut").innerHTML=emptyBox("Enter a topic and press <b>"+esc(p.capBtn)+"</b>.<br>Tip: the clearer the topic, the stronger the result.");
+  $("capShuffle").hidden=true;
+  $("ideaOut").innerHTML=emptyBox("Pick a niche and press <b>Get ideas</b>. Do not like them? Press again for fresh ones.");
+  $("pfOut").innerHTML=emptyBox("Fill in your details and press <b>Check my profile</b>.");
+  $("planOut").innerHTML=emptyBox("Pick a niche and press <b>Build my plan</b> — your whole week on "+esc(p.name)+", sorted.");
+  $("planCopy").hidden=true;$("planDl").hidden=true;
+  $("enOut").innerHTML="";
+  renderTimes();
+  renderBank();
+  if(announce)toast(p.name+" tools selected");
+}
+Array.prototype.forEach.call(document.querySelectorAll(".plat"),function(b){
+  b.addEventListener("click",function(){setPlatform(b.getAttribute("data-p"),true)});
+});
+
+/* ---------- Caption / post generator ---------- */
+function topicTag(topic){
+  var stop={the:1,a:1,an:1,of:1,in:1,on:1,for:1,to:1,my:1,your:1,most:1,best:1,how:1,why:1};
+  var words=topic.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(function(w){return w.length>2&&!stop[w]});
+  return words.slice(0,2).join("");
+}
+function hashtagsFor(nicheKey,topic){
+  var p=P(),h=p.hash;
+  var tags=pick(p.broad,h.broad).concat(pick(nicheTags(nicheKey),h.niche)).concat(pick(LOCAL_TAGS,h.local));
+  var tt=h.topic?topicTag(topic||""):"";
+  if(tt&&tags.indexOf(tt)<0)tags.splice(Math.min(2,tags.length),0,tt);
+  var target=h.broad+h.niche+h.local+(h.topic?1:0);
+  var pool=shuffle(nicheTags(nicheKey));
+  while(tags.length<target&&pool.length){var t=pool.pop();if(tags.indexOf(t)<0)tags.push(t)}
+  return tags.map(function(t){return "#"+t}).join(" ");
+}
+function captionSet(topic,nicheKey,goal){
+  var p=P(),T=topic.trim(),cta=p.cta[goal];
+  return shuffle(p.templates).map(function(pair){
+    var body=pair[1].replace("{Tc}",cap1(T)).replace("{T}",low1(T));
+    var tags=hashtagsFor(nicheKey,T);
+    var text;
+    if(platform==="instagram")text=body+"\n\n"+cta+"\n\n"+tags;
+    else if(platform==="x")text=body+" "+cta+"\n"+tags;
+    else text=body+"\n"+cta+"\n"+tags;
+    return {title:pair[0],text:text};
+  });
+}
+function renderCaptions(){
+  var topic=$("capTopic").value.trim();
+  if(!topic){toast("Enter your topic first");$("capTopic").focus();return}
+  var caps=captionSet(topic,$("capNiche").value,$("capGoal").value);
+  $("capOut").innerHTML='<div class="grid g2">'+caps.map(function(c,i){
+    var count=platform==="x"?'<span class="count">'+c.text.length+' / 280 characters</span>':"";
+    return '<div class="result-card"><span class="tag">'+esc(c.title)+'</span><p>'+esc(c.text)+'</p>'+count+
+      '<button class="btn btn-dark" data-copy="'+i+'">Copy</button></div>';
+  }).join("")+"</div>"+
+  '<div class="note" style="margin-top:14px"><b>Before you post:</b> '+esc(P().capNote)+'</div>';
+  $("capShuffle").hidden=false;
+  Array.prototype.forEach.call($("capOut").querySelectorAll("[data-copy]"),function(btn){
+    btn.addEventListener("click",function(){copyText(caps[+btn.getAttribute("data-copy")].text,(platform==="x"?"Post":"Caption")+" copied")});
+  });
+}
+$("capBtn").addEventListener("click",renderCaptions);
+$("capShuffle").addEventListener("click",renderCaptions);
+$("capTopic").addEventListener("keydown",function(e){if(e.key==="Enter")renderCaptions()});
+
+/* ---------- Posting time ---------- */
+function dayType(){
+  var v=$("timeDay").value; if(v!=="today")return v;
+  var d=new Date().getDay();
+  if(d===5)return"friday"; if(d===0||d===6)return"weekend"; return"weekday";
+}
+function shiftTime(t,mins){
+  var p=t.split(":"),total=+p[0]*60+ +p[1]+mins;
+  total=Math.max(330,Math.min(1410,total));
+  var h=Math.floor(total/60),m=total%60;
+  return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+}
+function hourLabel(time){
+  var h=+time.split(":")[0]+ +time.split(":")[1]/60;
+  if(h<7)return"Early morning"; if(h<10)return"Morning"; if(h<12)return"Late morning";
+  if(h<14)return"Lunch time"; if(h<17)return"Afternoon"; if(h<19)return"Early evening";
+  if(h<21)return"Evening"; if(h<22.5)return"Night"; return"Late night";
+}
+function platformScore(time,score){
+  var h=+time.split(":")[0]+ +time.split(":")[1]/60;
+  if(platform==="instagram"){ if(h>=18&&h<=21)score+=6; if(h<9)score-=5; if(h>=22.5)score-=6; }
+  if(platform==="facebook"){ if(h>=8&&h<=11)score+=9; if(h>=12&&h<=14)score+=4; if(h>=22)score-=10; if(h<7)score-=6; }
+  if(platform==="x"){ if(h>=8&&h<=10.5)score+=11; if(h>=12&&h<=13.5)score+=8; if(h>=18&&h<=20.5)score+=4; if(h>=22.5)score-=9; if(h<7)score-=4; }
+  return score;
+}
+function adjustedSlots(nicheKey){
+  var type=dayType(),p=P();
+  return NICHES[nicheKey].slots.map(function(s){
+    var time=shiftTime(s[0],p.shift);
+    var score=platformScore(time,s[1]);
+    if(type==="friday"){ if(time>="12:00"&&time<"15:00")score-=14; if(time>="19:00")score+=3; }
+    if(type==="weekend"){ if(time<"10:00")score-=12; if(time>="11:00"&&time<="17:00")score+=7; }
+    if(type==="weekday"&&time>="07:00"&&time<="09:00")score+=4;
+    return{time:time,score:Math.max(35,Math.min(98,score)),label:platform==="tiktok"?s[2]:hourLabel(time)};
+  }).sort(function(a,b){return b.score-a.score});
+}
+function fmtTime(t){
+  var p=t.split(":"),h=+p[0],m=p[1],ap=h>=12?"PM":"AM",h12=h%12===0?12:h%12;
+  return h12+":"+m+" "+ap;
+}
+function renderTimes(){
+  var slots=adjustedSlots($("timeNiche").value);
+  var now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+  var upcoming=slots.map(function(s){var p=s.time.split(":");return{s:s,min:+p[0]*60+ +p[1]}})
+    .filter(function(x){return x.min>nowMin}).sort(function(a,b){return a.min-b.min})[0];
+  var nextHtml;
+  if($("timeDay").value==="today"){
+    if(upcoming){
+      var diff=upcoming.min-nowMin,hh=Math.floor(diff/60),mm=diff%60;
+      nextHtml='<div><span>Next best slot today on '+esc(P().name)+'</span><div class="big">'+fmtTime(upcoming.s.time)+'</div></div>'+
+        '<div style="text-align:right"><span>Starts in</span><div class="big">'+(hh?hh+(hh===1?" hour ":" hours "):"")+mm+(mm===1?" minute":" minutes")+'</div></div>';
+    }else{
+      nextHtml='<div><span>Today\'s best slots have passed</span><div class="big">Tomorrow '+fmtTime(slots[0].time)+'</div></div>'+
+        '<div style="text-align:right"><span>Keep the '+esc(P().unit)+' ready</span><div class="big">Save it as a draft</div></div>';
+    }
+  }else{
+    nextHtml='<div><span>Best time on '+esc(P().name)+'</span><div class="big">'+fmtTime(slots[0].time)+'</div></div>'+
+      '<div style="text-align:right"><span>'+esc(slots[0].label)+'</span><div class="big">'+slots[0].score+'/100</div></div>';
+  }
+  $("timeOut").innerHTML='<div class="nextbox">'+nextHtml+'</div><div class="grid g4">'+
+    slots.map(function(s,i){
+      return '<div class="slot'+(i===0?" best":"")+'"><div class="time">'+fmtTime(s.time)+'</div>'+
+        '<div class="lbl">'+esc(s.label)+(i===0?" · BEST":"")+'</div>'+
+        '<div class="meter"><i style="width:'+s.score+'%"></i></div><small>Estimated activity '+s.score+'/100 (general estimate)</small></div>';
+    }).join("")+"</div>";
+}
+$("timeNiche").addEventListener("change",renderTimes);
+$("timeDay").addEventListener("change",renderTimes);
+setInterval(function(){if($("timeDay").value==="today")renderTimes()},60000);
+
+/* ---------- Ideas ---------- */
+var CTAS={
+  tiktok:["Share your opinion in the comments.","Save this — it will come in handy.","Send this to a friend who needs it.","Follow along, part 2 comes tomorrow.","Tell me, what would you have done?"],
+  instagram:["Tell me in the comments — agree or disagree?","Save this so you can find it later.","Send this to a friend who needs it.","Follow along, part 2 comes tomorrow.","Vote in today's Story poll."],
+  facebook:["Share your experience in the comments.","Share this so more people can benefit.","Tag someone who needs to see this.","Follow the Page, part 2 comes tomorrow.","What would you add to this list?"],
+  x:["Agree or disagree?","Bookmark this for later.","Repost to help someone else.","Follow for part 2 tomorrow.","What would you add?"]
+};
+function renderIdeas(){
+  var p=P(),niche=NICHES[$("ideaNiche").value],count=+$("ideaCount").value,fmt=$("ideaFormat").value;
+  var topics=pick(niche.topics,Math.min(count,niche.topics.length));
+  while(topics.length<count)topics.push(pick(niche.topics,1)[0]);
+  var fmtKeys=Object.keys(p.formats),ctas=CTAS[platform];
+  var ideas=topics.map(function(t,i){
+    var f=p.formats[fmt==="any"?fmtKeys[Math.floor(Math.random()*fmtKeys.length)]:fmt];
+    return{topic:t,format:f.label,
+      hook:f.hook.replace("{tc}",cap1(t)).replace("{t}",low1(t)),
+      flow:f.flow,cta:ctas[i%ctas.length]};
+  });
+  $("ideaOut").innerHTML='<div class="grid g2">'+ideas.map(function(x,i){
+    return '<div class="result-card"><span class="tag">'+esc(x.format)+'</span><h3>'+esc(x.topic)+'</h3>'+
+      '<p><b>Hook:</b> “'+esc(x.hook)+'”</p><p><b>Flow:</b> '+esc(x.flow)+'</p><p><b>End with:</b> '+esc(x.cta)+'</p>'+
+      '<button class="btn btn-dark" data-idea="'+i+'">Copy idea</button></div>';
+  }).join("")+"</div>";
+  Array.prototype.forEach.call($("ideaOut").querySelectorAll("[data-idea]"),function(btn){
+    btn.addEventListener("click",function(){
+      var x=ideas[+btn.getAttribute("data-idea")];
+      copyText(P().name+" idea ("+x.format+"): "+x.topic+"\n"+P().hookLabel+": "+x.hook+"\nFlow: "+x.flow+"\nEnd with: "+x.cta,"Idea copied");
+    });
+  });
+}
+$("ideaBtn").addEventListener("click",renderIdeas);
+
+/* ---------- Profile checker ---------- */
+var pfState={};
+Array.prototype.forEach.call($("pfToggles").querySelectorAll(".chip"),function(ch){
+  ch.addEventListener("click",function(){
+    var k=ch.getAttribute("data-k");pfState[k]=!pfState[k];ch.classList.toggle("on",pfState[k]);
+  });
+});
+function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+function fmtN(n){return n>=1000000?(n/1000000).toFixed(1)+"M":n>=1000?(n/1000).toFixed(1)+"K":String(Math.round(n))}
+function renderProfile(){
+  var p=P(),pr=p.profile;
+  var user=$("pfUser").value.trim().replace(/^@/,""),bio=$("pfBio").value.trim();
+  var followers=num("pfFollowers"),following=num("pfFollowing"),videos=num("pfVideos"),views=num("pfViews"),posts=num("pfPosts");
+  if(!user&&!followers&&!videos){toast("Enter at least your "+(platform==="facebook"?"Page name":"username")+" or follower count");$("pfUser").focus();return}
+  var score=0,recs=[];
+  function add(points,kind,text){score+=points;recs.push({kind:kind,text:text})}
+
+  var userOk=platform==="facebook"
+    ? user.length>=3
+    : (user.length>=3&&user.length<=20&&!/^\d+$/.test(user)&&(user.match(/[._]/g)||[]).length<=1);
+  if(user&&userOk)
+    add(12,"good","Your "+(platform==="facebook"?"Page name":"username")+" is clean and easy to remember: "+(platform==="facebook"?user:"@"+user));
+  else if(user) add(5,"warn","Your "+(platform==="facebook"?"Page name":"username")+" is a bit hard to remember — "+(platform==="facebook"?"keep it short and include what you do or your city.":"drop the numbers and extra dots or underscores, and use your name or niche so people can search for you."));
+  else add(0,"bad","No "+(platform==="facebook"?"Page name":"username")+" entered — it is needed for a proper check.");
+
+  if(bio.length>=pr.bioIdeal[0]&&bio.length<=pr.bioIdeal[1])add(14,"good","Your bio length is right — the first line makes it clear what you do.");
+  else if(bio.length>0&&bio.length<pr.bioIdeal[0])add(6,"warn","Your bio is too short. Say in one line: what you make, who it is for, and when you post.");
+  else if(bio.length>pr.bioIdeal[1])add(8,"warn","Your bio is long — put the main point in the first 2 lines and cut the rest.");
+  else add(0,"bad","Your bio is empty. Example: “"+pr.bioExample+"”");
+
+  var ratio=followers>0?views/followers:0;
+  if(followers===0)add(6,"warn","Followers are set to 0 — enter the real number so the "+p.reach+" ratio is accurate.");
+  else if(ratio>=pr.ratio[0])add(20,"good","Your average "+p.reach+" ("+fmtN(views)+") is "+ratio.toFixed(1)+"x your follower count — your "+p.units+" are reaching new people, which is the best sign there is.");
+  else if(ratio>=pr.ratio[1])add(14,"good","Your average "+p.reach+" reaches "+Math.round(ratio*100)+"% of your followers — that is healthy for "+p.name+". Make the hook even stronger.");
+  else if(ratio>=pr.ratio[2])add(8,"warn","Your average "+p.reach+" is only "+Math.round(ratio*100)+"% of your followers. Strengthen your first line and keep each "+p.unit+" focused on one point.");
+  else add(3,"bad","Your "+p.reach+" is very low ("+Math.round(ratio*100)+"% of followers). Stick to one niche, post consistently, and start every "+p.unit+" with a question or a bold claim.");
+
+  if(posts>=pr.freq.great)add(16,"good","You post "+posts+" "+p.units+" a week — consistency is the biggest driver of growth on "+p.name+".");
+  else if(posts>=pr.freq.good)add(12,"good",posts+" "+p.units+" a week is a good pace. Getting to "+pr.freq.great+" would be even better.");
+  else if(posts>=pr.freq.ok)add(7,"warn","Only "+posts+" "+p.units+" a week — aim for at least "+pr.freq.good+", or the algorithm forgets you.");
+  else add(2,"bad","You post far too rarely. "+pr.freqAdvice);
+
+  if(videos>=pr.total[0])add(10,"good","You have "+videos+" "+p.units+" — pin or reshare your best old ones so new visitors find them.");
+  else if(videos>=pr.total[1])add(7,"good",videos+" "+p.units+" — the foundation is building. Do not stop now.");
+  else add(3,"warn","Only "+videos+" "+p.units+" so far. Your early "+p.units+" are for learning — keep going without worrying about numbers.");
+
+  if(followers>0&&following>followers*1.5&&following>300)add(2,"warn","You follow far more accounts ("+fmtN(following)+") than follow you — follow-for-follow hurts reach, so start unfollowing.");
+  else add(8,"good","Your following/follower balance looks healthy.");
+
+  var togglePoints={photo:5,niche:6,pinned:4,link:3,playlist:2};
+  Object.keys(togglePoints).forEach(function(k){
+    var msgs=pr.toggles[k];
+    if(pfState[k])add(togglePoints[k],"good",msgs[1]);
+    else add(0,k==="niche"?"bad":"warn",msgs[2]);
+  });
+
+  score=Math.min(100,Math.round(score));
+  var grade=score>=80?"Very strong profile":score>=60?"Good profile, a little more work":score>=40?"The foundation is there, work remains":"Just getting started — fix the points below first";
+  var circ=2*Math.PI*78,off=circ-(score/100)*circ;
+  var order={bad:0,warn:1,good:2};
+  recs.sort(function(a,b){return order[a.kind]-order[b.kind]});
+  $("pfOut").innerHTML=
+    '<div class="score-wrap"><div class="ring"><svg width="180" height="180" viewBox="0 0 180 180">'+
+    '<circle cx="90" cy="90" r="78" fill="none" stroke="var(--panel2)" stroke-width="14"/>'+
+    '<circle cx="90" cy="90" r="78" fill="none" stroke="'+(score>=60?"var(--good)":score>=40?"var(--warn)":"var(--bad)")+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+off+'"/></svg>'+
+    '<div class="center"><div class="score">'+score+'</div><div class="grade">/ 100</div></div></div>'+
+    '<div><h3 style="margin:0 0 4px;font-family:Archivo,\'Plus Jakarta Sans\',sans-serif;font-size:22px">'+esc(grade)+' on '+esc(p.name)+'</h3>'+
+    '<p class="sub">The things that will make the biggest difference are listed first.</p>'+
+    '<div class="kpis"><div class="kpi"><b>'+fmtN(followers)+'</b><span>Followers</span></div>'+
+    '<div class="kpi"><b>'+fmtN(views)+'</b><span>Avg '+esc(p.reach)+'</span></div>'+
+    '<div class="kpi"><b>'+(followers?Math.round(ratio*100)+"%":"—")+'</b><span>'+esc(cap1(p.reach))+' / followers</span></div></div></div></div>'+
+    '<ul class="rec">'+recs.map(function(r){
+      return '<li><span class="dot '+r.kind+'">'+(r.kind==="good"?"✓":r.kind==="warn"?"!":"×")+'</span><span>'+esc(r.text)+'</span></li>';
+    }).join("")+"</ul>";
+  $("pfOut").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("pfBtn").addEventListener("click",renderProfile);
+
+/* ---------- 7-day plan ---------- */
+var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+var lastPlanText="";
+function renderPlan(){
+  var p=P(),nicheKey=$("planNiche").value,niche=NICHES[nicheKey],perDay=+$("planLevel").value;
+  var topics=shuffle(niche.topics),slots=adjustedSlots(nicheKey);
+  var best=fmtTime(slots[0].time),second=fmtTime(slots[1].time);
+  var lines=["7-Day "+p.name+" Plan — "+niche.label,""];
+  var html='<div class="grid g2">';
+  for(var i=0;i<7;i++){
+    var type=p.planTypes[i],topic=topics[i%topics.length];
+    var extra=perDay===2?topics[(i+3)%topics.length]:null;
+    html+='<div class="day"><div class="d">'+DAYS[i]+'</div><p><b style="color:var(--ink)">'+esc(type[0])+'</b> — '+esc(topic)+'<br>'+esc(type[1])+
+      (extra?'<br><b style="color:var(--ink)">Second '+esc(p.unit)+':</b> '+esc(extra):"")+
+      '</p><div class="meta">Post time: '+best+(perDay===2?" and "+second:"")+'</div></div>';
+    lines.push(DAYS[i]+" — "+type[0]+": "+topic+(extra?" | Second "+p.unit+": "+extra:"")+" | Time: "+best+(perDay===2?" and "+second:""));
+  }
+  html+="</div>";
+  lines.push("","Daily rule: "+p.planRule);
+  lastPlanText=lines.join("\n");
+  $("planOut").innerHTML=html+'<div class="note" style="margin-top:14px"><b>Daily rule:</b> '+esc(p.planRule)+'</div>';
+  $("planCopy").hidden=false;$("planDl").hidden=false;
+}
+$("planBtn").addEventListener("click",renderPlan);
+$("planCopy").addEventListener("click",function(){copyText(lastPlanText,"Full plan copied")});
+$("planDl").addEventListener("click",function(){
+  var blob=new Blob([lastPlanText],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=platform+"-7-day-plan.txt";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Plan downloaded");
+});
+
+/* ---------- Engagement ---------- */
+function renderEngagement(){
+  var p=P(),tiers=p.eng.tiers;
+  var views=num("enViews"),likes=num("enLikes"),comments=num("enComments"),shares=num("enShares"),saves=num("enSaves");
+  if(!views){toast("Enter the "+p.eng.views.toLowerCase()+" count, then calculate");$("enViews").focus();return}
+  var total=likes+comments+shares+saves,rate=total/views*100;
+  var verdict,advice;
+  if(rate>=tiers[0]){verdict="Outstanding "+p.unit;advice="Make this format again — a part 2, or a new "+p.unit+" on the same topic. "+p.name+" will show it to more people."}
+  else if(rate>=tiers[1]){verdict="Very good "+p.unit;advice="The hook worked. Reply to people and make another "+p.unit+" in this style this week."}
+  else if(rate>=tiers[2]){verdict="Decent "+p.unit;advice="People are seeing it but not reacting much. Ask a question at the end and give them a reason to "+(platform==="x"?"bookmark":"save")+" it."}
+  else if(rate>=tiers[3]){verdict="Weak engagement";advice="Check your first line — people may be scrolling past. Make the hook bolder and the point clearer."}
+  else{verdict="The "+p.unit+" stalled";advice="The topic or hook was not clear. Start your next "+p.unit+" with a question and put the main point in the first line."}
+  function pct(n){return (n/views*100).toFixed(1)+"%"}
+  $("enOut").innerHTML='<div class="kpis kpis4">'+
+    '<div class="kpi"><b>'+rate.toFixed(1)+'%</b><span>Engagement rate</span></div>'+
+    '<div class="kpi"><b>'+pct(likes)+'</b><span>Like rate</span></div>'+
+    '<div class="kpi"><b>'+pct(comments)+'</b><span>'+esc(p.eng.comments.replace(/s$/,""))+' rate</span></div>'+
+    '<div class="kpi"><b>'+pct(shares+saves)+'</b><span>'+esc(p.eng.shares.replace(/s$/,""))+' + '+esc(p.eng.saves.replace(/s$/,"").toLowerCase())+' rate</span></div></div>'+
+    '<div class="note"><b>'+esc(verdict)+'.</b> '+esc(advice)+'<br><span style="color:var(--muted)">'+esc(p.eng.shares)+' and '+esc(p.eng.saves.toLowerCase())+' are worth more than likes — '+esc(p.name)+' weights them the most.</span></div>';
+}
+$("enBtn").addEventListener("click",renderEngagement);
+
+/* ---------- Hashtag bank ---------- */
+function renderBank(){
+  var p=P(),h=p.hash,n=NICHES[$("bankNiche").value];
+  function useLabel(n){return n===0?"use sparingly":("use "+n)}
+  function group(title,tags){
+    return '<p style="font-weight:800;margin:14px 0 8px">'+title+'</p><div class="chips">'+
+      tags.map(function(t){return '<button type="button" class="chip" data-tag="#'+t+'">#'+t+'</button>'}).join("")+"</div>";
+  }
+  var setSize=h.broad+h.niche+h.local+(h.topic?1:0);
+  $("bankOut").innerHTML=
+    group("Broad hashtags ("+useLabel(h.broad)+")",p.broad)+
+    group(n.label+" hashtags ("+useLabel(h.niche)+")",nicheTags($("bankNiche").value))+
+    group("Pakistan hashtags ("+useLabel(h.local)+")",LOCAL_TAGS)+
+    '<div class="actions"><button class="btn btn-dark" id="bankCopyAll">Copy a ready set ('+setSize+' hashtag'+(setSize===1?"":"s")+')</button></div>';
+  Array.prototype.forEach.call($("bankOut").querySelectorAll("[data-tag]"),function(ch){
+    ch.addEventListener("click",function(){copyText(ch.getAttribute("data-tag"),ch.getAttribute("data-tag")+" copied")});
+  });
+  $("bankCopyAll").addEventListener("click",function(){
+    copyText(hashtagsFor($("bankNiche").value,""),"Set of "+setSize+" hashtags copied");
+  });
+}
+$("bankNiche").addEventListener("change",renderBank);
+
+setPlatform("tiktok",false);
+</script>
+</body>
+</html>
