@@ -177,6 +177,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 .pay-option .pay-row .btn{margin-left:0;width:100%;margin-top:6px}
 .btn-jazz{background:#c8102e;color:#fff}.btn-jazz:hover{background:#a50d26}
 .btn-naya{background:#4a2bb5;color:#fff}.btn-naya:hover{background:#3d2296}
+.proof-form{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.proof-form h4{margin:0 0 4px;font-family:Archivo,"Plus Jakarta Sans",sans-serif;font-size:19px}
+.proof-form .proof-sub{color:var(--muted);margin:0 0 16px;line-height:1.55}
+.proof-form input[type="file"]{padding:10px 13px;background:var(--panel)}
+.proof-form input[type="file"]::file-selector-button{font:inherit;font-weight:800;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:8px 14px;margin-right:12px;cursor:pointer;min-height:40px}
+.proof-preview{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel);display:flex;gap:14px;align-items:center}
+.proof-preview img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:0 0 auto}
+.proof-preview .fname{font-weight:800;overflow-wrap:anywhere;line-height:1.4}
+.proof-preview .fsize{color:var(--muted);font-size:13px;font-weight:700;margin-top:3px}
+.proof-status{margin-top:14px;border-radius:14px;padding:14px 16px;line-height:1.6;font-weight:700}
+.proof-status.ok{background:color-mix(in srgb,var(--good) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 45%,var(--line));color:var(--ink)}
+.proof-status.err{background:color-mix(in srgb,var(--bad) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));color:var(--ink)}
+.proof-form .btn[disabled]{opacity:.65;cursor:wait}
 @media(max-width:700px){.pay-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.pay-row .k{flex-basis:100%}.pay-row .btn{margin-left:0;width:100%}}
 footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10px;font-size:14px}
@@ -463,7 +476,48 @@ footer{color:var(--muted);text-align:center;line-height:1.6;padding:34px 16px 10
             <div class="pay-row"><span class="k">Account No / IBAN</span><span class="v iban" id="payIbanNaya">PK39NAYA1234503107262176</span><button type="button" class="btn btn-naya" id="payCopyNaya">Copy IBAN</button></div>
           </div>
         </div>
-        <p class="pay-note">After payment, send the screenshot on WhatsApp to confirm your order.</p>
+        <p class="pay-note">After payment, submit your Transaction ID and payment screenshot below so we can verify it.</p>
+        <form class="proof-form" id="proofForm" novalidate>
+          <h4>Submit Payment Proof</h4>
+          <p class="proof-sub">Paid already? Send us your Transaction ID and a screenshot of the payment. We will verify it and contact you on WhatsApp.</p>
+          <div class="grid g2">
+            <div class="field"><label for="proofPackage">Package</label>
+              <select id="proofPackage" required>
+                <option value="" selected>Select your package</option>
+                <option>Logo Design</option>
+                <option>5 Social Media Posts</option>
+                <option>Starter Pack (Logo + 5 Posts)</option>
+                <option>1 Short / Reel Edit</option>
+                <option>Page Management</option>
+                <option>Ads Management</option>
+              </select></div>
+            <div class="field"><label for="proofMethod">Payment Method</label>
+              <select id="proofMethod" required>
+                <option value="" selected>Select payment method</option>
+                <option>EasyPaisa</option>
+                <option>JazzCash</option>
+                <option>Nayapay</option>
+              </select></div>
+            <div class="field"><label for="proofName">Your Name</label>
+              <input id="proofName" type="text" placeholder="Example: Ahmed Khan" maxlength="80" autocomplete="name" required></div>
+            <div class="field"><label for="proofWhatsApp">Your WhatsApp Number</label>
+              <input id="proofWhatsApp" type="tel" placeholder="Example: 03XX XXXXXXX" maxlength="20" autocomplete="tel" inputmode="tel" required></div>
+            <div class="field"><label for="proofTrx">Transaction ID</label>
+              <input id="proofTrx" type="text" placeholder="Enter the Transaction ID from your payment app" maxlength="60" autocomplete="off" required>
+              <small>You will find it on the payment success screen or in your transaction history.</small></div>
+            <div class="field"><label for="proofShot">Payment Screenshot</label>
+              <input id="proofShot" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+              <small>Image only (JPG, PNG, WebP or GIF), maximum 5 MB.</small></div>
+          </div>
+          <div class="proof-preview" id="proofPreview" hidden>
+            <img id="proofPreviewImg" alt="Preview of your payment screenshot">
+            <div><div class="fname" id="proofPreviewName"></div><div class="fsize" id="proofPreviewSize"></div></div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-wa" id="proofSubmit">Submit Payment Proof</button>
+          </div>
+          <div class="proof-status" id="proofStatus" role="status" aria-live="polite" hidden></div>
+        </form>
       </div>
     </div>
   </section>
@@ -1146,6 +1200,120 @@ $("bankNiche").addEventListener("change",renderBank);
 $("payCopy").addEventListener("click",function(){copyText($("payIban").textContent.trim(),"EasyPaisa IBAN copied")});
 $("payCopyJazz").addEventListener("click",function(){copyText($("payIbanJazz").textContent.trim(),"JazzCash IBAN copied")});
 $("payCopyNaya").addEventListener("click",function(){copyText($("payIbanNaya").textContent.trim(),"Nayapay IBAN copied")});
+
+/* ---- Submit Payment Proof ---- */
+(function(){
+  var SUPABASE_URL="https://vrguzimexivngemtffxe.supabase.co";
+  var SUPABASE_KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0";
+  var MAX_BYTES=5*1024*1024;
+  var ALLOWED={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"};
+  var form=$("proofForm"),status=$("proofStatus"),submitBtn=$("proofSubmit");
+  var shotInput=$("proofShot"),preview=$("proofPreview"),previewImg=$("proofPreviewImg");
+  var previewUrl=null;
+
+  function showStatus(kind,msg){
+    status.className="proof-status "+kind;
+    status.textContent=msg;
+    status.hidden=false;
+  }
+  function hideStatus(){status.hidden=true;status.textContent=""}
+  function clearPreview(){
+    preview.hidden=true;
+    previewImg.removeAttribute("src");
+    if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}
+  }
+  function fileError(file){
+    if(!file)return "Please upload your payment screenshot.";
+    if(!ALLOWED[file.type])return "Screenshot must be an image (JPG, PNG, WebP or GIF).";
+    if(file.size>MAX_BYTES)return "Screenshot is too large — maximum size is 5 MB. Please upload a smaller image.";
+    return "";
+  }
+  shotInput.addEventListener("change",function(){
+    var file=shotInput.files&&shotInput.files[0];
+    if(!file){clearPreview();return}
+    var err=fileError(file);
+    if(err){
+      shotInput.value="";
+      clearPreview();
+      showStatus("err",err);
+      return;
+    }
+    hideStatus();
+    if(previewUrl)URL.revokeObjectURL(previewUrl);
+    previewUrl=URL.createObjectURL(file);
+    previewImg.src=previewUrl;
+    $("proofPreviewName").textContent=file.name;
+    $("proofPreviewSize").textContent=(file.size/1024<1024?Math.max(1,Math.round(file.size/1024))+" KB":(file.size/(1024*1024)).toFixed(1)+" MB")+" — ready to submit";
+    preview.hidden=false;
+  });
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var pkg=$("proofPackage").value;
+    var name=$("proofName").value.trim();
+    var whatsapp=$("proofWhatsApp").value.trim();
+    var method=$("proofMethod").value;
+    var trx=$("proofTrx").value.trim();
+    var file=shotInput.files&&shotInput.files[0];
+
+    function fail(msg,focusId){
+      showStatus("err",msg);
+      if(focusId&&$(focusId))$(focusId).focus();
+    }
+    if(!pkg)return fail("Please select your package.","proofPackage");
+    if(!name)return fail("Please enter your name.","proofName");
+    if(whatsapp.replace(/\D/g,"").length<10)return fail("Please enter a valid WhatsApp number.","proofWhatsApp");
+    if(!method)return fail("Please select your payment method.","proofMethod");
+    if(trx.length<4)return fail("Please enter your Transaction ID (at least 4 characters).","proofTrx");
+    var ferr=fileError(file);
+    if(ferr)return fail(ferr,"proofShot");
+
+    hideStatus();
+    submitBtn.disabled=true;
+    submitBtn.textContent="Submitting...";
+
+    var ext=ALLOWED[file.type];
+    var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"proof-"+Date.now()+"-"+Math.random().toString(16).slice(2);
+    var fileName=id+"."+ext;
+    var screenshotPath="proofs/"+fileName;
+    var authHeaders={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY};
+
+    fetch(SUPABASE_URL+"/storage/v1/object/sgt-payment-proofs/"+screenshotPath,{
+      method:"POST",
+      headers:Object.assign({},authHeaders,{"Content-Type":file.type}),
+      body:file
+    }).then(function(res){
+      if(!res.ok)throw new Error("upload-failed");
+      return fetch(SUPABASE_URL+"/rest/v1/sgt_payment_proofs",{
+        method:"POST",
+        headers:Object.assign({},authHeaders,{"Content-Type":"application/json","Prefer":"return=minimal"}),
+        body:JSON.stringify({
+          "package":pkg,
+          customer_name:name,
+          whatsapp_number:whatsapp,
+          payment_method:method,
+          transaction_id:trx,
+          screenshot_path:screenshotPath
+        })
+      });
+    }).then(function(res){
+      if(res.status===409){
+        showStatus("err","This transaction ID has already been submitted.");
+        return;
+      }
+      if(!res.ok)throw new Error("save-failed");
+      form.reset();
+      clearPreview();
+      showStatus("ok","Payment proof submitted. We will verify it and contact you on WhatsApp.");
+      toast("Payment proof submitted");
+    }).catch(function(){
+      showStatus("err","Something went wrong while submitting. Please check your internet connection and try again.");
+    }).then(function(){
+      submitBtn.disabled=false;
+      submitBtn.textContent="Submit Payment Proof";
+    });
+  });
+})();
 
 setPlatform("tiktok",false);
 </script>
