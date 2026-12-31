@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Payment Proofs Admin — Social Growth Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7;--panel:#fff;--panel2:#eef0f3;--ink:#111116;--muted:#5d606b;--line:#e2e4ea;
+  --pink:#fe2c55;--pink-dark:#d81f45;--cyan:#008f96;--black:#0b0b10;
+  --good:#087f5b;--good-bg:#e6f4ef;--warn:#b54708;--warn-bg:#fdf0e2;--bad:#c92a2a;--bad-bg:#fdecec;
+  --wa:#128c4a;--shadow:0 10px 30px rgba(16,16,24,.07);--radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b0b10;--panel:#15151d;--panel2:#1d1d27;--ink:#f5f5f7;--muted:#a7aab6;--line:#2a2a36;
+    --cyan:#2dd4da;--good-bg:#0e2b21;--warn-bg:#33200d;--bad-bg:#331414;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),16px)}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+.hero{background:var(--black);color:#fff;border-radius:0 0 28px 28px;padding:30px 0 26px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#25f4ee;opacity:.15;right:-110px;top:-140px}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#fe2c55;opacity:.18;left:-120px;bottom:-160px}
+.hero .wrap{padding-bottom:0;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #34343f;background:#17171f;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.badge i{width:8px;height:8px;border-radius:50%;background:#25f4ee;display:inline-block}
+h1{font-family:Archivo,sans-serif;font-size:clamp(32px,6vw,52px);line-height:1;letter-spacing:-.02em;margin:16px 0 10px}
+h1 .p{color:#fe2c55}h1 .c{color:#25f4ee}
+.lead{color:#c9cbd4;font-size:16px;line-height:1.6;max-width:640px;margin:0}
+.hero-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:44px;font-size:14.5px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-pink{background:var(--pink);color:#fff}.btn-pink:hover:not(:disabled){background:var(--pink-dark)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-soft{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn-good{background:var(--good);color:#fff}
+.btn-bad{background:var(--bad);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ghostw{background:#fff;color:#111}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-top:24px}
+h2{font-family:Archivo,sans-serif;font-size:clamp(22px,4vw,30px);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);line-height:1.55;margin:0 0 16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+input,select{width:100%;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;min-height:48px;outline:none}
+input:focus,select:focus{border-color:var(--cyan)}
+.login-card{max-width:440px;margin:28px auto 0}
+.msg{border-radius:14px;padding:13px 15px;line-height:1.55;font-weight:600;margin-top:14px}
+.msg.err{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
+.msg.ok{background:var(--good-bg);color:var(--good);border:1px solid var(--good)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.stat b{font-family:Archivo,sans-serif;font-size:26px;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-size:13px;font-weight:700}
+.toolbar{display:grid;grid-template-columns:1fr 190px auto;gap:10px;margin-top:18px}
+.list{display:grid;gap:14px;margin-top:18px}
+.proof{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.proof-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.proof h3{margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.pkg{color:var(--pink);font-weight:900;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 4px}
+.pill{flex:0 0 auto;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+.pill.pending{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.pill.verified{background:var(--good-bg);color:var(--good);border:1px solid var(--good)}
+.pill.rejected{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;margin:14px 0 4px}
+.meta div{min-width:0}
+.meta dt{color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin:0 0 2px}
+.meta dd{margin:0;font-weight:700;overflow-wrap:anywhere;line-height:1.45}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.actions .btn{flex:1 1 auto;padding:10px 13px}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:30px 20px;text-align:center;color:var(--muted);line-height:1.6;background:var(--panel2);margin-top:18px}
+.empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:4px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,5,10,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:var(--panel);border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.modal-box h3{margin:0 0 4px;font-size:18px;overflow-wrap:anywhere}
+.modal-box p{color:var(--muted);margin:0 0 14px;line-height:1.5;overflow-wrap:anywhere}
+.modal-box img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;background:var(--panel2)}
+.modal-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.modal-actions .btn{flex:1 1 auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
+  background:var(--black);color:#fff;border:1px solid #34343f;border-radius:999px;padding:12px 18px;font-weight:800;
+  box-shadow:0 14px 34px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center}
+@media (max-width:680px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .card{padding:18px}
+  .actions .btn{flex:1 1 46%}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="badge"><i></i> SQA Agency — Admin</span>
+        <h1>Payment <span class="p">Proofs</span> <span class="c">Admin</span></h1>
+        <p class="lead">Review payment screenshots and transaction IDs submitted on the Social Growth Tools services page.</p>
+      </div>
+      <button type="button" class="btn btn-ghostw" id="logoutBtn" hidden>Log Out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Login -->
+  <section class="card login-card" id="loginCard">
+    <h2>Admin Login</h2>
+    <p class="sub">Only the SQA Agency admin account can open this panel.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="username" value="sqaagency@gmail.com" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn btn-pink" id="loginBtn" style="width:100%">Log In</button>
+      <div class="msg err" id="loginMsg" hidden></div>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <section id="panel" hidden>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>Total proofs</span></div>
+      <div class="stat"><b id="statPending">0</b><span>Pending</span></div>
+      <div class="stat"><b id="statVerified">0</b><span>Verified</span></div>
+      <div class="stat"><b id="statRejected">0</b><span>Rejected</span></div>
+    </div>
+
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search name, WhatsApp, transaction ID, package..." aria-label="Search payment proofs">
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="pending">Pending</option>
+        <option value="verified">Verified</option>
+        <option value="rejected">Rejected</option>
+      </select>
+      <button type="button" class="btn btn-dark" id="refreshBtn">Refresh</button>
+    </div>
+
+    <div class="msg err" id="panelMsg" hidden></div>
+    <div class="list" id="proofList"></div>
+    <div class="empty" id="emptyBox" hidden>
+      <b>No payment proofs found</b>
+      <span id="emptyText">New submissions from the services page will appear here.</span>
+    </div>
+  </section>
+</main>
+
+<!-- Screenshot modal -->
+<div class="modal" id="shotModal" hidden role="dialog" aria-modal="true" aria-labelledby="shotTitle">
+  <div class="modal-box">
+    <h3 id="shotTitle">Payment Screenshot</h3>
+    <p id="shotSub"></p>
+    <img id="shotImg" alt="Payment screenshot submitted by the customer">
+    <div class="modal-actions">
+      <a class="btn btn-soft" id="shotOpen" href="#" target="_blank" rel="noopener">Open Full Size</a>
+      <button type="button" class="btn btn-dark" id="shotClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  var SUPABASE_URL = "https://vrguzimexivngemtffxe.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0";
+  var ADMIN_EMAIL = "sqaagency@gmail.com";
+  var BUCKET = "sgt-payment-proofs";
+  var SESSION_KEY = "sgt_admin_session";
+
+  function $(id){ return document.getElementById(id); }
+  var proofs = [];
+  var session = null;
+  var toastTimer = null;
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.hidden = true; }, 3200);
+  }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function saveSession(s){
+    session = s;
+    try{
+      if(s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(SESSION_KEY);
+    }catch(e){}
+  }
+  function loadSession(){
+    try{
+      var raw = localStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+  function authHeaders(extra){
+    var h = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + (session ? session.access_token : SUPABASE_KEY) };
+    if(extra) for(var k in extra) h[k] = extra[k];
+    return h;
+  }
+
+  /* ---------- Auth ---------- */
+  function signIn(email, password){
+    return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if(!res.ok || !data.access_token) throw new Error(data.error_description || data.msg || "Login failed. Check your email and password.");
+        return data;
+      });
+    });
+  }
+  function refreshSession(){
+    if(!session || !session.refresh_token) return Promise.reject(new Error("no-session"));
+    return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: session.refresh_token })
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if(!res.ok || !data.access_token) throw new Error("session-expired");
+        saveSession(data);
+        return data;
+      });
+    });
+  }
+  function sessionEmail(s){
+    return (s && s.user && s.user.email) ? String(s.user.email).toLowerCase() : "";
+  }
+  function showPanel(){
+    $("loginCard").hidden = true;
+    $("panel").hidden = false;
+    $("logoutBtn").hidden = false;
+  }
+  function showLogin(msg){
+    $("loginCard").hidden = false;
+    $("panel").hidden = true;
+    $("logoutBtn").hidden = true;
+    if(msg){
+      var m = $("loginMsg");
+      m.textContent = msg;
+      m.hidden = false;
+    }
+  }
+  function logout(){
+    var done = function(){ saveSession(null); proofs = []; showLogin(""); };
+    if(session && session.access_token){
+      fetch(SUPABASE_URL + "/auth/v1/logout", { method: "POST", headers: authHeaders() })
+        .then(done).catch(done);
+    } else done();
+  }
+  $("logoutBtn").addEventListener("click", logout);
+
+  $("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("loginEmail").value.trim().toLowerCase();
+    var password = $("loginPassword").value;
+    var msg = $("loginMsg"), btn = $("loginBtn");
+    msg.hidden = true;
+    if(email !== ADMIN_EMAIL){
+      msg.textContent = "This panel is only for " + ADMIN_EMAIL + ".";
+      msg.hidden = false;
+      return;
+    }
+    if(!password){
+      msg.textContent = "Please enter your password.";
+      msg.hidden = false;
+      $("loginPassword").focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Logging in...";
+    signIn(email, password).then(function(data){
+      if(sessionEmail(data) !== ADMIN_EMAIL){
+        saveSession(null);
+        throw new Error("This account is not allowed in this panel.");
+      }
+      saveSession(data);
+      $("loginPassword").value = "";
+      showPanel();
+      loadProofs();
+    }).catch(function(err){
+      msg.textContent = err.message || "Login failed. Please try again.";
+      msg.hidden = false;
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = "Log In";
+    });
+  });
+
+  /* ---------- Data ---------- */
+  function apiFetch(path, options, retried){
+    options = options || {};
+    options.headers = authHeaders(options.headers);
+    return fetch(SUPABASE_URL + path, options).then(function(res){
+      if(res.status === 401 && !retried){
+        return refreshSession().then(function(){ return apiFetch(path, options, true); });
+      }
+      return res;
+    });
+  }
+  function loadProofs(){
+    var btn = $("refreshBtn"), msg = $("panelMsg");
+    btn.disabled = true;
+    btn.textContent = "Loading...";
+    msg.hidden = true;
+    apiFetch("/rest/v1/sgt_payment_proofs?select=*&order=created_at.desc", { method: "GET" })
+      .then(function(res){
+        if(!res.ok) throw new Error("load-failed");
+        return res.json();
+      })
+      .then(function(rows){
+        proofs = Array.isArray(rows) ? rows : [];
+        render();
+      })
+      .catch(function(){
+        msg.textContent = "Could not load payment proofs. Check your internet connection and press Refresh. If this keeps happening, log out and log in again.";
+        msg.hidden = false;
+      })
+      .then(function(){
+        btn.disabled = false;
+        btn.textContent = "Refresh";
+      });
+  }
+  $("refreshBtn").addEventListener("click", loadProofs);
+  $("searchInput").addEventListener("input", render);
+  $("statusFilter").addEventListener("change", render);
+
+  function waLink(number, proof){
+    var digits = String(number || "").replace(/\D/g, "");
+    if(digits.indexOf("00") === 0) digits = digits.slice(2);
+    if(digits.charAt(0) === "0") digits = "92" + digits.slice(1);
+    else if(digits.length === 10 && digits.charAt(0) === "3") digits = "92" + digits;
+    var text = "Assalam o Alaikum " + (proof.customer_name || "") +
+      ", this is SQA Agency. About your payment for " + (proof.package || "your order") +
+      " (Transaction ID: " + (proof.transaction_id || "") + ").";
+    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
+  }
+  function fmtDate(iso){
+    if(!iso) return "—";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso);
+    return d.toLocaleString("en-PK", { day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit" });
+  }
+
+  function render(){
+    var counts = { pending:0, verified:0, rejected:0 };
+    proofs.forEach(function(p){ if(counts.hasOwnProperty(p.status)) counts[p.status]++; });
+    $("statTotal").textContent = proofs.length;
+    $("statPending").textContent = counts.pending;
+    $("statVerified").textContent = counts.verified;
+    $("statRejected").textContent = counts.rejected;
+
+    var q = $("searchInput").value.trim().toLowerCase();
+    var filter = $("statusFilter").value;
+    var shown = proofs.filter(function(p){
+      if(filter !== "all" && p.status !== filter) return false;
+      if(!q) return true;
+      var hay = [p.customer_name, p.whatsapp_number, p.transaction_id, p.package, p.payment_method, p.status]
+        .join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    var list = $("proofList");
+    list.innerHTML = shown.map(function(p){
+      var status = esc(p.status || "pending");
+      return '<article class="proof" data-id="' + esc(p.id) + '">' +
+        '<div class="proof-head"><div>' +
+          '<p class="pkg">' + esc(p.package) + '</p>' +
+          '<h3>' + esc(p.customer_name) + '</h3>' +
+        '</div><span class="pill ' + status + '">' + status + '</span></div>' +
+        '<dl class="meta">' +
+          '<div><dt>WhatsApp Number</dt><dd>' + esc(p.whatsapp_number) + '</dd></div>' +
+          '<div><dt>Payment Method</dt><dd>' + esc(p.payment_method) + '</dd></div>' +
+          '<div><dt>Transaction ID</dt><dd>' + esc(p.transaction_id) + '</dd></div>' +
+          '<div><dt>Submitted</dt><dd>' + esc(fmtDate(p.created_at)) + '</dd></div>' +
+        '</dl>' +
+        '<div class="actions">' +
+          '<button type="button" class="btn btn-dark" data-act="shot">View Screenshot</button>' +
+          '<a class="btn btn-wa" href="' + esc(waLink(p.whatsapp_number, p)) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+          (p.status !== "verified" ? '<button type="button" class="btn btn-good" data-act="verify">Verify</button>' : '') +
+          (p.status !== "rejected" ? '<button type="button" class="btn btn-bad" data-act="reject">Reject</button>' : '') +
+          '<button type="button" class="btn btn-soft" data-act="delete">Delete</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    var empty = $("emptyBox");
+    if(shown.length === 0){
+      empty.hidden = false;
+      $("emptyText").textContent = proofs.length === 0
+        ? "New submissions from the services page will appear here."
+        : "No proofs match your search or filter. Clear the search to see all proofs.";
+    } else empty.hidden = true;
+  }
+
+  function findProof(id){
+    for(var i = 0; i < proofs.length; i++) if(String(proofs[i].id) === String(id)) return proofs[i];
+    return null;
+  }
+  function setBusy(card, busy){
+    if(!card) return;
+    Array.prototype.forEach.call(card.querySelectorAll("button"), function(b){ b.disabled = busy; });
+  }
+
+  function updateStatus(proof, status, card){
+    setBusy(card, true);
+    apiFetch("/rest/v1/sgt_payment_proofs?id=eq." + encodeURIComponent(proof.id), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify({ status: status })
+    }).then(function(res){
+      if(!res.ok) throw new Error("update-failed");
+      proof.status = status;
+      render();
+      toast(status === "verified" ? "Payment verified" : "Payment rejected");
+    }).catch(function(){
+      setBusy(card, false);
+      toast("Could not update. Please try again.");
+    });
+  }
+
+  function deleteProof(proof, card){
+    if(!window.confirm("Delete this payment proof?\n\n" + proof.customer_name + " — " + proof.package +
+      "\nTransaction ID: " + proof.transaction_id + "\n\nThe screenshot will also be deleted. This cannot be undone.")) return;
+    setBusy(card, true);
+    var deleteRow = function(){
+      return apiFetch("/rest/v1/sgt_payment_proofs?id=eq." + encodeURIComponent(proof.id), { method: "DELETE" })
+        .then(function(res){ if(!res.ok) throw new Error("delete-failed"); });
+    };
+    var deleteShot = proof.screenshot_path
+      ? apiFetch("/storage/v1/object/" + BUCKET + "/" + proof.screenshot_path.split("/").map(encodeURIComponent).join("/"), { method: "DELETE" })
+          .catch(function(){})
+      : Promise.resolve();
+    deleteShot.then(deleteRow).then(function(){
+      proofs = proofs.filter(function(p){ return String(p.id) !== String(proof.id); });
+      render();
+      toast("Payment proof deleted");
+    }).catch(function(){
+      setBusy(card, false);
+      toast("Could not delete. Please try again.");
+    });
+  }
+
+  function viewScreenshot(proof, card){
+    setBusy(card, true);
+    var path = String(proof.screenshot_path || "").split("/").map(encodeURIComponent).join("/");
+    apiFetch("/storage/v1/object/sign/" + BUCKET + "/" + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ expiresIn: 3600 })
+    }).then(function(res){
+      if(!res.ok) throw new Error("sign-failed");
+      return res.json();
+    }).then(function(data){
+      var signed = data.signedURL || data.signedUrl || "";
+      if(!signed) throw new Error("sign-failed");
+      var url = signed.indexOf("http") === 0 ? signed : SUPABASE_URL + "/storage/v1" + signed;
+      $("shotTitle").textContent = proof.customer_name + " — " + proof.package;
+      $("shotSub").textContent = proof.payment_method + " · Transaction ID: " + proof.transaction_id + " · " + fmtDate(proof.created_at);
+      $("shotImg").src = url;
+      $("shotOpen").href = url;
+      $("shotModal").hidden = false;
+      $("shotClose").focus();
+    }).catch(function(){
+      toast("Could not open the screenshot. Please try again.");
+    }).then(function(){ setBusy(card, false); });
+  }
+
+  $("proofList").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if(!btn) return;
+    var card = btn.closest(".proof");
+    var proof = card ? findProof(card.getAttribute("data-id")) : null;
+    if(!proof) return;
+    var act = btn.getAttribute("data-act");
+    if(act === "shot") viewScreenshot(proof, card);
+    else if(act === "verify") updateStatus(proof, "verified", card);
+    else if(act === "reject") updateStatus(proof, "rejected", card);
+    else if(act === "delete") deleteProof(proof, card);
+  });
+
+  function closeModal(){
+    $("shotModal").hidden = true;
+    $("shotImg").removeAttribute("src");
+  }
+  $("shotClose").addEventListener("click", closeModal);
+  $("shotModal").addEventListener("click", function(e){ if(e.target === $("shotModal")) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !$("shotModal").hidden) closeModal();
+  });
+
+  /* ---------- Start ---------- */
+  session = loadSession();
+  if(session && session.access_token && sessionEmail(session) === ADMIN_EMAIL){
+    showPanel();
+    loadProofs();
+  } else {
+    if(session) saveSession(null);
+    showLogin("");
+  }
+})();
+</script>
+</body>
+</html>
